@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Naqsha Studio – Hero v3</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#2b231d;font-family:Poppins,system-ui,sans-serif;color:#fff}
+  .hero{position:relative;height:500vh}
+  .stage{position:sticky;top:0;height:100svh;overflow:hidden}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.05),rgba(0,0,0,.35));pointer-events:none}
+  nav{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(20px,6vw,120px);z-index:5}
+  .logo{font-size:28px;font-weight:500;letter-spacing:-.04em}
+  nav ul{display:flex;gap:clamp(18px,3vw,50px);list-style:none}
+  nav a{color:#fff;text-decoration:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+  nav .cta{border-bottom:1px solid #fff;padding-bottom:6px}
+  .title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;will-change:opacity,transform}
+  .title h1{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(56px,11vw,190px);letter-spacing:.02em;line-height:1;text-transform:uppercase}
+  .title p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(28px,4vw,64px);margin-top:-.2em;margin-left:20%}
+  .scroll{position:absolute;bottom:6vh;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.25em;text-transform:uppercase;text-align:center}
+  .scroll i{display:block;width:16px;height:26px;border:1px solid #fff;border-radius:9px;margin:0 auto 10px;position:relative}
+  .scroll i:after{content:"";position:absolute;left:50%;top:5px;width:2px;height:5px;margin-left:-1px;background:#fff;border-radius:2px;animation:d 1.6s infinite}
+  @keyframes d{50%{transform:translateY(7px);opacity:.3}}
+  .progress{position:absolute;left:0;bottom:0;height:2px;background:#a8906c;width:0}
+  .next{min-height:100vh;display:grid;place-items:center;background:#f7f1e5;color:#1f1f1f;font-weight:300;font-size:clamp(24px,4vw,56px);text-align:center;padding:40px}
+  @media(max-width:700px){nav ul{display:none}}
+</style>
+</head>
+<body>
+<section class="hero" id="hero">
+  <div class="stage">
+    <canvas id="c"></canvas><div class="shade"></div>
+    <nav>
+      <a href="#" class="logo" aria-label="Naqsha Studio"><img src="assets/logo-white.png" alt="Naqsha Studio" style="height:52px;width:auto;display:block"></a>
+      <ul><li><a href="#">Story</a></li><li><a href="#">Services</a></li><li><a href="#">Portfolio</a></li><li><a href="#">Insights</a></li></ul>
+      <a class="cta" href="#">Talk to us ↗</a>
+    </nav>
+    <div class="title" id="title"><h1>Naqsha Studio</h1></div>
+    <div class="scroll" id="hint"><i></i>Scroll to design</div>
+    <div class="progress" id="bar"></div>
+  </div>
+</section>
+<section class="next">Next section goes here</section>
+<script>
+(() => {
+  const COUNT = 121, mobile = innerWidth < 768;
+  const dir = 'assets/hero-seq/' + (mobile ? 'mobile' : 'desktop');
+  const src = n => dir + '/f' + String(n).padStart(3, '0') + '.webp';
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+  const hero = document.getElementById('hero'), title = document.getElementById('title'),
+        hint = document.getElementById('hint'), bar = document.getElementById('bar');
+  const frames = new Array(COUNT + 1);
+  let cur = 1, target = 1, drawn = 0;
+  const ok = i => frames[i] && frames[i].complete && frames[i].naturalWidth;
+
+  function size(){
+    const d = Math.min(devicePixelRatio || 1, 2);
+    cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d; drawn = 0;
+  }
+  function draw(n){
+    let i = 0;
+    for (let d = 0; d < COUNT; d++) {           // nearest loaded frame
+      if (n - d >= 1 && ok(n - d)) { i = n - d; break; }
+      if (n + d <= COUNT && ok(n + d)) { i = n + d; break; }
+    }
+    if (!i) return;
+    const im = frames[i];
+    const s = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight);
+    const w = im.naturalWidth * s, h = im.naturalHeight * s;
+    ctx.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
+    drawn = n;
+  }
+  function load(n){ const im = new Image(); im.src = src(n); frames[n] = im; return im; }
+
+  load(1).onload = () => { size(); draw(1); for (let n = 2; n <= COUNT; n++) load(n); };
+
+  const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
+  function onScroll(){
+    const r = hero.getBoundingClientRect(), max = hero.offsetHeight - innerHeight;
+    const p = Math.min(1, Math.max(0, -r.top / max));
+    target = ease(p) * (COUNT - 1) + 1;
+    title.style.opacity = Math.max(0, 1 - p * 12);
+    title.style.transform = 'scale(' + (1 + p * 1.2) + ')';
+    hint.style.opacity = Math.max(0, 1 - p * 20);
+    bar.style.width = (p * 100) + '%';
+  }
+  (function loop(){
+    cur += (target - cur) * 0.15;
+    const n = Math.round(cur);
+    if (n !== drawn && ok(1)) draw(n);
+    requestAnimationFrame(loop);
+  })();
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', () => { size(); onScroll(); });
+  onScroll();
+})();
+</script>
+</body>
+</html>

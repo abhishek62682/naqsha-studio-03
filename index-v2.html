@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Naqsha Studio | Interior Design Studio</title>
+<meta name="description" content="Naqsha Studio is an interior design studio crafting spaces that balance beauty, function, and comfort." />
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+<style>
+  :root{--stone:#a7a7a7;--porcelain:#f9f9f9;--ink:#111;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Helvetica Now Display","Helvetica Neue",Helvetica,Arial,sans-serif;background:var(--porcelain);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.4}
+  a{color:inherit;text-decoration:none}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  :root{--gx:max(30px,calc((100vw - 1400px)/2))}
+  .pad{padding-left:var(--gx);padding-right:var(--gx)}
+  .label{font-size:16px;letter-spacing:.04em;text-transform:uppercase}
+  .small{font-size:13px;line-height:1.55;color:#555}
+  .dark .small{color:#aaa}
+  /* hero */
+  .hero{position:relative;height:100vh;min-height:620px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:0;overflow:hidden}
+  .hero>img{position:absolute;inset:0;z-index:-3}
+  .hero::after{content:"";position:absolute;inset:0;background:rgba(40,32,24,.28);z-index:-2}
+  nav{display:flex;justify-content:space-between;align-items:center;height:64px;padding:0 var(--gx);font-size:16px;border-bottom:1px solid rgba(255,255,255,.45)}
+  nav .logo{font-size:20px;letter-spacing:-.01em}
+  nav div{display:flex;gap:36px}
+  .hero h1{font-weight:400;font-size:clamp(32px,4.4vw,88px);line-height:1.08;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;padding:0 var(--gx) 36px;margin-top:auto}
+  .hero-foot{height:96px;display:grid;grid-template-columns:1.1fr 2fr auto;align-items:center;gap:24px;padding:0 var(--gx);font-size:16px}
+  .hero-foot .label{text-transform:uppercase;letter-spacing:0}
+  .hero-foot p{max-width:290px;opacity:.9;line-height:1.5}
+  .hero-foot div{display:flex;gap:16px}
+  .hero-foot div a{display:flex;align-items:center;justify-content:center;gap:14px;border-bottom:1px solid rgba(255,255,255,.7);padding:6px 6px 10px;min-width:150px}
+  .hero-foot svg{opacity:.9}
+  /* about */
+  .about{display:grid;grid-template-columns:1fr 1.5fr;gap:4vw;padding-top:72px;padding-bottom:56px}
+  .about .label{font-size:clamp(16px,1.6vw,26px);letter-spacing:-.01em;line-height:1.1}
+  .about h2{font-weight:500;font-size:clamp(22px,2.3vw,44px);letter-spacing:-.02em;line-height:1.2;margin-bottom:44px;max-width:24em}
+  .about .small{color:#111;font-size:clamp(10px,.85vw,14px);line-height:1.6;letter-spacing:-.01em}
+  .btn{display:inline-flex;align-items:center;gap:10px;border-bottom:1px solid #ccc;padding:0 0 6px;font-size:16px;margin-top:34px}
+  .strip{display:flex;justify-content:space-between;align-items:center;padding:34px var(--gx) 22px;font-size:16px;text-transform:uppercase;margin-bottom:28px;letter-spacing:-.01em}
+  .arrows{display:flex;gap:14px}
+  .arrows button{background:none;border:0;cursor:pointer;color:var(--ink);width:28px;height:28px;display:grid;place-items:center;transition:opacity .2s}
+  .arrows button:disabled{opacity:.3;cursor:default}
+  .arrows svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.2}
+  .cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--gx) 72px;scroll-padding-left:var(--gx)}
+  .cards::-webkit-scrollbar{display:none}
+  .card{flex:0 0 calc((100% - 60px - 24px)/3);scroll-snap-align:start;background:var(--ink);color:#fff;aspect-ratio:1/1.12;padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+  .card .n{font-size:16px;color:#fff}
+  .card svg{width:46%;margin:auto;stroke:#fff;fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+  .card svg *{vector-effect:non-scaling-stroke}
+  .card h3{font-weight:400;font-size:clamp(15px,1.3vw,20px);margin-bottom:10px;letter-spacing:-.01em}
+  .card .small{color:#fff;font-size:clamp(10px,.8vw,13px);line-height:1.55;max-width:30em}
+  /* highlight */
+  .highlight{position:relative;height:88vh;min-height:520px;color:#fff;overflow:hidden;background:#222}
+  .hl-slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;pointer-events:none}
+  .hl-slide.on{opacity:1}
+  .hl-bg{position:absolute;inset:0;filter:brightness(.42) saturate(.8);transform:scale(1.08);transition:transform 6s ease}
+  .hl-slide.on .hl-bg{transform:scale(1)}
+  .hl-card{position:absolute;left:50%;top:50%;width:min(43%,720px);height:68%;transform:translate(-50%,-50%);clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.77,0,.18,1) .15s;z-index:2}
+  .hl-slide.on .hl-card{clip-path:inset(0)}
+  .hl-card img{transform:scale(1.25);transition:transform 1.6s cubic-bezier(.2,.7,.2,1) .15s}
+  .hl-slide.on .hl-card img{transform:scale(1)}
+  .hl-line{position:absolute;left:0;right:0;top:51%;height:1px;background:rgba(255,255,255,.3);z-index:1}
+  .hl-label{position:absolute;left:var(--gx);top:calc(51% - 56px);font-size:13px;text-transform:uppercase;z-index:3}
+  .hl-desc{position:absolute;left:var(--gx);top:calc(51% + 36px);max-width:230px;font-size:16px;line-height:1.55;z-index:3}
+  .hl-arrows{position:absolute;right:var(--gx);top:calc(51% - 62px);display:flex;gap:18px;z-index:3}
+  .hl-arrows button{background:none;border:0;color:#fff;cursor:pointer;width:28px;height:28px;display:grid;place-items:center}
+  .hl-arrows svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.2}
+  .hl-count{position:absolute;right:var(--gx);top:calc(51% + 36px);font-size:16px;z-index:3}
+  .lead{max-width:30em;margin:110px auto 120px;text-align:center;font-size:clamp(20px,1.9vw,34px);font-weight:500;line-height:1.25;letter-spacing:-.02em;padding:0 20px}
+  /* projects */
+  .head{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:0 0 28px;border-bottom:1px solid #e6e6e6;margin-bottom:34px}
+  .head h2{font-weight:500;font-size:clamp(24px,2.9vw,52px);letter-spacing:-.03em;text-transform:uppercase;line-height:1}
+  .head p{max-width:21em;font-size:clamp(10px,.8vw,13px);color:#111;line-height:1.5}
+  .proj{display:grid;grid-template-columns:43% 1fr;gap:4vw;padding:16px 0;border-bottom:1px solid #e6e6e6}
+  .proj .im{aspect-ratio:2.18/1;overflow:hidden}
+  .proj .im img{transition:transform .8s ease}
+  .proj:hover .im img{transform:scale(1.04)}
+  .proj>div:last-child{display:flex;flex-direction:column;justify-content:space-between}
+  .proj h3{font-weight:400;font-size:clamp(20px,1.9vw,32px);letter-spacing:-.02em;margin:6px 0 10px}
+  .proj .date{font-size:clamp(10px,.8vw,13px);color:#111}
+  .meta{display:grid;grid-template-columns:1fr 1.7fr;gap:24px;margin-top:0}
+  .meta b{display:block;font-weight:400;font-size:clamp(10px,.8vw,13px);color:#b5b5b5;margin-bottom:14px}
+  .meta span{font-size:clamp(10px,.8vw,13px);color:#111}
+  .more{text-align:center;padding:48px 0 90px}
+  .more a{display:inline-flex;align-items:center;gap:8px;font-size:16px;border-bottom:1px solid #ccc;padding:0 6px 6px}
+  /* designed spaces */
+  .spaces{padding:90px var(--gx);background:var(--porcelain)}
+  .sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding-bottom:0;margin-bottom:34px}
+  .sh h2{font-weight:400;font-size:clamp(16px,1.6vw,26px);letter-spacing:-.01em;text-transform:uppercase;line-height:1.1}
+  .sh h2 span{color:var(--stone)}
+  .sh p{max-width:21em;font-size:clamp(10px,.8vw,13px);color:#111;line-height:1.5}
+  .gals{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .gv{position:relative;aspect-ratio:4/5;overflow:hidden;background:#161616}
+  .gt{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .gt::-webkit-scrollbar{display:none}
+  .gt img{min-width:100%;scroll-snap-align:center}
+  .gv button{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;background:rgba(17,17,17,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .25s}
+  .gv button:hover{background:rgba(17,17,17,.6)}
+  .gv .gp{left:10px}.gv .gn{right:10px}
+  .gv svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+  .gd{display:flex;justify-content:flex-start;align-items:center;gap:4px;height:36px}
+  .gd button{all:unset;cursor:pointer;height:24px;padding:0 2px;display:grid;place-items:center}
+  .gd button span{display:block;height:2px;width:14px;background:rgba(17,17,17,.2);transition:all .3s}
+  .gd button.on span{width:28px;background:var(--ink)}
+  .gname{font-size:clamp(14px,1.2vw,18px);letter-spacing:-.01em;margin-top:2px}
+  /* promise */
+  .promise{padding:90px var(--gx);background:var(--porcelain)}
+  .promise .sh{border-bottom:0;padding-bottom:0}
+  .pgrid{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+  .pgrid li{padding:12px 32px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;border-left:1px solid #e3e3e3}
+  .pgrid li:first-child{border-left:0}
+  .pgrid svg{width:52px;height:52px;fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+  .pgrid h3{font-weight:500;font-size:clamp(18px,1.5vw,24px);letter-spacing:-.02em;margin:28px 0 12px}
+  .pgrid p{font-size:16px;line-height:1.5;color:#555;max-width:18em}
+  .pcta{text-align:center;margin-top:56px}
+  .pcta a{display:inline-block;background:var(--ink);color:#fff;padding:16px 40px;font-size:16px;transition:background .3s}
+  .pcta a:hover{background:#333}
+  /* walkthroughs */
+  .wgrid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;align-items:start}
+  .wlist .cnt{font-size:16px;color:#888;padding:0 12px 12px}
+  .wlist ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+  .wi{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:16px;padding:10px;color:#555;transition:background .3s,color .3s}
+  .wi:hover{background:rgba(17,17,17,.05)}
+  .wi[aria-current="true"],.wi[aria-selected="true"]{background:var(--ink);color:#fff}
+  .wi .th{flex:none;width:140px;aspect-ratio:16/9;overflow:hidden}
+  .wi b{display:block;font-weight:500;font-size:16px;letter-spacing:-.01em}
+  .wi small{display:block;font-size:16px;opacity:.6;margin-top:2px}
+  .walk{padding:90px var(--gx);background:var(--porcelain)}
+  .wplayer{position:relative;aspect-ratio:16/9;background:#000}
+  .wplayer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  /* 360 */
+  .tour{padding:20px var(--gx) 100px;background:var(--porcelain)}
+  .tour .sh{margin-bottom:34px}
+  .pv{position:relative}
+  #pano{width:100%;aspect-ratio:16/9;min-height:280px;background:var(--ink)}
+  .pv .badge{position:absolute;top:16px;right:16px;z-index:2;pointer-events:none;background:rgba(17,17,17,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:16px;padding:6px 14px}
+  @media(max-width:800px){
+    .about,.proj,.gals{grid-template-columns:1fr}.pgrid{grid-template-columns:1fr}.pgrid li{border-left:0}.wgrid{grid-template-columns:1fr}.card{flex-basis:80%}.hl-card{width:80%}.hl-desc{max-width:60%}
+    nav div{gap:14px}.hero h1{white-space:normal}.hero-foot{grid-template-columns:1fr;height:auto;padding:16px var(--gx);gap:10px}.hero-foot div{flex-wrap:wrap}
+  }
+
+  /* ===== Naqsha Studio / Figma update ===== */
+  .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .hero::after{background:rgba(0,0,0,.33)!important}
+  .hero-bg{position:absolute;inset:0;z-index:-3;background:linear-gradient(180deg,#2a0907 0%,#6e2312 45%,#a2411f 70%,#2b0d08 100%)}
+  .hero-bg::before{content:"";position:absolute;inset:-40px;background:repeating-linear-gradient(90deg,rgba(255,150,90,.14) 0 34px,rgba(20,0,0,.28) 34px 96px,rgba(255,120,70,.10) 96px 120px);filter:blur(22px)}
+  .hero::after{background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 40%,rgba(0,0,0,.3))}
+  nav{border-bottom:0;height:56px;font-size:13px}
+  nav .logo img{height:34px;width:auto}
+  .hero-mid{text-align:center;margin:auto;padding:0 var(--gx);max-width:calc(40em + 2*var(--gx));text-wrap:balance;font-weight:400;font-style:normal;font-size:clamp(15px,1.53vw,22px);line-height:150%;letter-spacing:0}
+  .hero-mid p{opacity:.92}
+  .hero-btns{display:flex;justify-content:center;gap:28px;margin-top:20px;font-size:12px}
+  .hero-btns a{display:inline-flex;align-items:center;gap:8px;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:4px}
+  .mark{font-weight:500;font-size:clamp(44px,9.4vw,190px);line-height:.95;letter-spacing:-.045em;white-space:nowrap;margin:0;padding:0 var(--gx);text-align:center}
+  .mark sup{font-size:.28em;vertical-align:top;position:relative;top:.18em;margin-left:.05em;letter-spacing:0}
+  .hero .mark{padding-bottom:2.4vw;text-transform:capitalize;font-family:"Mona Sans","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:600;font-style:normal;font-size:clamp(44px,12.08vw,174px);line-height:.925;letter-spacing:-.0169em;vertical-align:middle}
+  .about{grid-template-columns:.85fr 1.2fr;align-items:center;gap:5vw}
+  .about-img{aspect-ratio:1.25/1;overflow:hidden}
+  .about h2{max-width:none}
+  .strip h2{font-weight:400;font-size:clamp(18px,1.9vw,30px);letter-spacing:-.02em;text-transform:none}
+  .strip h2 span{color:var(--stone)}
+  .pgrid{border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3}
+  .pgrid li{align-items:flex-start;text-align:left;min-height:300px;padding:28px 28px 26px;border-left:1px solid #e3e3e3}
+  .pgrid li:first-child{border-left:1px solid #e3e3e3}
+  .pgrid li:last-child{border-right:1px solid #e3e3e3}
+  .pgrid svg{width:30px;height:30px;margin-bottom:auto}
+  .pgrid h3{margin:0 0 10px;font-size:clamp(14px,1.2vw,18px)}
+  .pgrid p{font-size:clamp(11px,.85vw,13px);max-width:none}
+  .wgrid{grid-template-columns:1fr;gap:14px}
+  #pano,.wplayer{aspect-ratio:2/1}
+  .wlist .cnt{display:none}
+  .wlist ul{flex-direction:row;flex-wrap:wrap;gap:8px}
+  .wlist .wi{width:auto;padding:0;background:none}
+  .wi .th{width:144px;aspect-ratio:16/9;opacity:.65;transition:opacity .25s,outline-color .25s;outline:2px solid transparent;outline-offset:2px}
+  .wi>span:last-child{display:none}
+  .wi:hover{background:none}
+  .wi[aria-current="true"],.wi[aria-selected="true"]{background:none}
+  .wi[aria-current="true"] .th,.wi[aria-selected="true"] .th{opacity:1;outline-color:var(--ink)}
+  .walk{padding-top:40px}
+  .cta{position:relative;color:#fff;text-align:center;padding:150px 20px 140px;overflow:hidden;background:#161616}
+  .cta img{position:absolute;inset:0;z-index:0}
+  .cta::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.5)}
+  .cta>*:not(img){position:relative;z-index:2}
+  .cta h2{font-weight:400;font-size:clamp(32px,4.2vw,64px);line-height:1.05;letter-spacing:-.03em}
+  .cta p{margin:18px 0 22px;font-size:13px;opacity:.85}
+  .cta-btn{display:inline-flex;align-items:center;gap:8px;font-size:12px;border-bottom:1px solid rgba(255,255,255,.7);padding-bottom:4px}
+  .thanks{margin-top:10px;color:#bbb}
+  @media(max-width:800px){
+    .foot-top{grid-template-columns:1fr 1fr}.pgrid li{min-height:200px;border-right:1px solid #e3e3e3}.wi .th{width:104px}.mark{white-space:normal}
+  }
+  /* buttons: 16px + Remix Icon */
+  .arrows i,.hl-arrows i,.gv i{font-size:20px;line-height:1}
+  .hero-btns i,.btn i,.cta-btn i,.foot-sub button i{font-size:16px;line-height:1}
+  button,.btn,.cta-btn,.hero-btns a,input[type=submit]{font-size:16px}
+  .hero-btns,.hero-btns a,.btn,.cta-btn,.foot-sub button{font-size:16px}
+  .hero-btns svg,.cta-btn svg,.foot-sub button svg{width:12px;height:12px}
+
+  /* footer */
+  .ft{background:#111;color:#fff}
+  .ft-in{max-width:1600px;margin:0 auto;padding:100px 48px 0}
+  .ft-top{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .ft-tag{font-size:36px;line-height:40px;letter-spacing:-1.44px;font-weight:500;background:linear-gradient(90deg,#fff,rgba(255,255,255,.8),rgba(255,255,255,.35));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .ft-mark{font-family:"Mona Sans","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:600;font-size:112px;line-height:.9;letter-spacing:-.02em;text-align:right;white-space:nowrap}
+  .ft-legal{list-style:none;margin-top:56px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:14px;line-height:21px;letter-spacing:-.42px;color:#c2c2c2}
+  .ft-line{border-top:1px solid rgba(255,255,255,.15);margin-top:40px}
+  .ft-cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;padding:40px 0}
+  .ft-h{display:flex;align-items:center;gap:8px;font-size:14px;line-height:21px;letter-spacing:-.42px}
+  .ft-h span{width:6px;height:6px;border-radius:50%;border:1px solid rgba(255,255,255,.8)}
+  .ft-links{list-style:none;margin-top:24px;display:flex;flex-direction:column;gap:4px;font-size:16px;line-height:24px;letter-spacing:-.32px;font-weight:500;color:#c2c2c2}
+  .ft address,.ft-s{margin-top:24px;font-style:normal;font-size:14px;line-height:21px;letter-spacing:-.42px;color:#c2c2c2}
+  .ft a{transition:color .2s}
+  .ft a:hover{color:#fff}
+  .ft-bottom{display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid rgba(255,255,255,.15);padding:32px 0}
+  .ft-bottom p{font-size:14px;line-height:21px;letter-spacing:-.42px;color:#c2c2c2}
+  .ft-bottom p a{text-decoration:underline;text-underline-offset:4px}
+  .ft-icons{display:flex;gap:8px}
+  .ft-icons a{width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.15);border-radius:6px;font-size:18px;transition:background .2s,color .2s}
+  .ft-icons a:hover{background:#fff;color:#000}
+  @media(max-width:1024px){.ft-top{grid-template-columns:1fr}.ft-mark{text-align:left;font-size:clamp(48px,14vw,88px)}.ft-legal{align-items:flex-start}.ft-cols{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.ft-in{padding:64px 24px 0}.ft-tag{font-size:28px;line-height:32px}.ft-cols{grid-template-columns:1fr}.ft-bottom{flex-direction:column-reverse;align-items:flex-start}}
+
+  /* section gaps: same everywhere, bottom spacing only (no top padding) */
+  :root{--sg:150px}
+  .hero{margin-bottom:var(--sg)}
+  .about{padding-top:0;padding-bottom:70px}
+  .strip{padding-top:0}
+  .cards{padding-bottom:var(--sg)}
+  .highlight{margin-bottom:var(--sg)}
+  .spaces,.promise,.tour,.walk{padding-top:0;padding-bottom:var(--sg)}
+  .sh{margin-bottom:48px}
+  @media(max-width:800px){:root{--sg:90px}.about{padding-bottom:50px}}
+  .pgrid svg{width:38px;height:38px;stroke-width:2.3;margin-bottom:auto}
+  /* navbar */
+  nav{height:auto;padding:28px var(--gx) 0;font-size:16px;align-items:center}
+  nav .logo img{height:50px;width:auto}
+  nav div{gap:40px}
+</style>
+</head>
+<body>
+
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <video class="hero-video" src="assets/hero.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <nav><a class="logo" href="#top"><img src="assets/logo-white.png" alt="Naqsha Studio"></a><div><a href="#about">Studio</a><a href="#services">Services</a><a href="#work">Work</a><a href="#contact">Contact</a></div></nav>
+  <div class="hero-mid">
+    <p>Naqsha creates timeless, functional interiors designed around your lifestyle, blending comfort, beauty, and practicality.</p>
+    <div class="hero-btns"><a href="#contact">Book Consultation <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a><a href="#work">View Projects <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></div>
+  </div>
+  <h1 class="mark">Naqsha Studio<sup>®</sup></h1>
+</section>
+
+<section class="pad about" id="about">
+  <div class="about-img"><img src="design/design-two/2.webp" alt="Interior by Naqsha Studio"></div>
+  <div class="about-txt">
+    <h2>We’re an interior design studio crafting spaces that balance beauty, function, and comfort. Our work blends modern aesthetics with thoughtful storytelling.</h2>
+    <p class="small">We’re an interior design studio crafting spaces that balance beauty, function, and comfort.<br>Our work blends modern aesthetics with thoughtful storytelling.</p>
+    <a class="btn" href="#work">Learn More <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
+  </div>
+</section>
+<div class="strip"><h2>We’re An Interior <span>Design Studio</span></h2><div class="arrows"><button id="prev" aria-label="Previous"><i class="ri-arrow-left-line" aria-hidden="true"></i></button><button id="next" aria-label="Next"><i class="ri-arrow-right-line" aria-hidden="true"></i></button></div></div>
+
+<section class="cards" id="services">
+  <div class="card"><span class="n">01</span>
+    <svg viewBox="0 0 100 100"><path d="M52 8l-3 10 4 20-18 44"/><path d="M53 38l16 44"/><path d="M30 78c8 10 30 12 40 2 12-12 8-34-6-42-10-6-24-4-30 6-4 6-4 12-4 14"/></svg>
+    <div><h3>Residential Interiors</h3><p class="small">Warm, functional living spaces thoughtfully designed around daily rituals, comfort, and personal moments that make a house truly feel like home.</p></div></div>
+  <div class="card"><span class="n">02</span>
+    <svg viewBox="0 0 100 100"><path d="M22 14l44 18v10H22z"/><path d="M30 38h24v52H30z"/><path d="M38 24v60h30V30"/><path d="M50 40h28v50H50z"/><path d="M52 52h8a8 8 0 010 16h-8"/></svg>
+    <div><h3>Commercial Spaces</h3><p class="small">Modern, efficient environments carefully crafted to enhance productivity, reflect brand identity, and create meaningful experiences for clients and teams.</p></div></div>
+  <div class="card"><span class="n">03</span>
+    <svg viewBox="0 0 100 100"><path d="M18 40c-2-14 8-24 24-24h16c16 0 26 10 24 24"/><path d="M18 40c-4 14 0 30 8 38h48c8-8 12-24 8-38"/><path d="M26 56c10-6 38-6 48 0M26 66h48"/><path d="M30 78l-4 12M70 78l4 12"/><path d="M42 16c-4 8-4 18-2 26M58 16c4 8 4 18 2 26"/></svg>
+    <div><h3>Renovation &amp; Styling</h3><p class="small">End-to-end interior transformations, guiding every stage from concept development through execution, styling, and refined final detailing.</p></div></div>
+  <div class="card"><span class="n">04</span>
+    <svg viewBox="0 0 100 100"><path d="M14 20h72v60H14z"/><path d="M14 50h40M54 20v60M54 62h32"/><path d="M62 30h16v12H62z"/></svg>
+    <div><h3>Space Planning</h3><p class="small">Considered layouts and flow that make every square foot work harder, from first sketch to final drawing.</p></div></div>
+  <div class="card"><span class="n">05</span>
+    <svg viewBox="0 0 100 100"><path d="M20 40h60v10H20z"/><path d="M26 50v32M74 50v32M26 66h48"/><path d="M34 40V24h32v16"/></svg>
+    <div><h3>Custom Furniture</h3><p class="small">Bespoke pieces made to fit your space, your proportions, and your way of living.</p></div></div>
+</section>
+
+<section class="highlight" id="highlight">
+  <div class="hl-slide on"><div class="hl-bg"><img src="design/design-two/1.webp" alt=""></div><div class="hl-card"><img src="design/design-two/1.webp" alt=""></div></div><div class="hl-slide"><div class="hl-bg"><img src="design/design-one/3.webp" alt=""></div><div class="hl-card"><img src="design/design-one/3.webp" alt=""></div></div><div class="hl-slide"><div class="hl-bg"><img src="design/design-three/4.webp" alt=""></div><div class="hl-card"><img src="design/design-three/4.webp" alt=""></div></div><div class="hl-slide"><div class="hl-bg"><img src="design/design-two/4.webp" alt=""></div><div class="hl-card"><img src="design/design-two/4.webp" alt=""></div></div><div class="hl-slide"><div class="hl-bg"><img src="design/design-one/5.webp" alt=""></div><div class="hl-card"><img src="design/design-one/5.webp" alt=""></div></div>
+  <div class="hl-line"></div>
+  <span class="hl-label">Project Highlight</span>
+  <p class="hl-desc">A focused selection of interior projects highlighting our approach to clarity, material balance, spatial comfort, and thoughtful design solutions.</p>
+  <div class="hl-arrows"><button id="hprev" aria-label="Previous"><i class="ri-arrow-left-line" aria-hidden="true"></i></button><button id="hnext" aria-label="Next"><i class="ri-arrow-right-line" aria-hidden="true"></i></button></div>
+  <span class="hl-count" id="hcount">01 / 05</span>
+</section>
+
+<section class="spaces" id="work">
+  <div class="sh"><h2>Designed <span>Spaces</span></h2><p>Every room is planned around how it will be used every day, not just how it looks in photos.</p></div>
+  <ul class="gals">
+    <li class="gal"><div class="gv"><div class="gt"><img src="design/design-one/1.webp" alt="Warm Scene – photo 1" loading="lazy"><img src="design/design-one/2.webp" alt="Warm Scene – photo 2" loading="lazy"><img src="design/design-one/3.webp" alt="Warm Scene – photo 3" loading="lazy"><img src="design/design-one/4.webp" alt="Warm Scene – photo 4" loading="lazy"><img src="design/design-one/5.webp" alt="Warm Scene – photo 5" loading="lazy"></div><button class="gp" aria-label="Previous photo of Warm Scene"><i class="ri-arrow-left-s-line" aria-hidden="true"></i></button><button class="gn" aria-label="Next photo of Warm Scene"><i class="ri-arrow-right-s-line" aria-hidden="true"></i></button></div><div class="gd"></div><p class="gname">Warm Scene</p></li>
+    <li class="gal"><div class="gv"><div class="gt"><img src="design/design-two/1.webp" alt="Japandi Warm – photo 1" loading="lazy"><img src="design/design-two/2.webp" alt="Japandi Warm – photo 2" loading="lazy"><img src="design/design-two/3.webp" alt="Japandi Warm – photo 3" loading="lazy"><img src="design/design-two/4.webp" alt="Japandi Warm – photo 4" loading="lazy"><img src="design/design-two/5.webp" alt="Japandi Warm – photo 5" loading="lazy"></div><button class="gp" aria-label="Previous photo of Japandi Warm"><i class="ri-arrow-left-s-line" aria-hidden="true"></i></button><button class="gn" aria-label="Next photo of Japandi Warm"><i class="ri-arrow-right-s-line" aria-hidden="true"></i></button></div><div class="gd"></div><p class="gname">Japandi Warm</p></li>
+    <li class="gal"><div class="gv"><div class="gt"><img src="design/design-three/1.webp" alt="Curved Wall – photo 1" loading="lazy"><img src="design/design-three/2.webp" alt="Curved Wall – photo 2" loading="lazy"><img src="design/design-three/3.webp" alt="Curved Wall – photo 3" loading="lazy"><img src="design/design-three/4.webp" alt="Curved Wall – photo 4" loading="lazy"><img src="design/design-three/5.webp" alt="Curved Wall – photo 5" loading="lazy"></div><button class="gp" aria-label="Previous photo of Curved Wall"><i class="ri-arrow-left-s-line" aria-hidden="true"></i></button><button class="gn" aria-label="Next photo of Curved Wall"><i class="ri-arrow-right-s-line" aria-hidden="true"></i></button></div><div class="gd"></div><p class="gname">Curved Wall</p></li>
+  </ul>
+</section>
+
+<script>
+(function(){
+  var c=document.getElementById('services'),p=document.getElementById('prev'),n=document.getElementById('next');
+  function step(){var k=c.querySelector('.card');return k.offsetWidth+12}
+  function upd(){p.disabled=c.scrollLeft<=2;n.disabled=c.scrollLeft+c.clientWidth>=c.scrollWidth-2}
+  p.onclick=function(){c.scrollBy({left:-step(),behavior:'smooth'})};
+  n.onclick=function(){c.scrollBy({left:step(),behavior:'smooth'})};
+  c.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+})();
+</script>
+<script>
+(function(){
+  var sl=document.querySelectorAll('.hl-slide'),i=0,t,cnt=document.getElementById('hcount');
+  function go(n){sl[i].classList.remove('on');i=(n+sl.length)%sl.length;sl[i].classList.add('on');cnt.textContent='0'+(i+1)+' / 0'+sl.length;reset()}
+  function reset(){clearInterval(t);t=setInterval(function(){go(i+1)},5500)}
+  document.getElementById('hprev').onclick=function(){go(i-1)};
+  document.getElementById('hnext').onclick=function(){go(i+1)};
+  reset();
+})();
+</script>
+<section class="promise" id="promise">
+  <div class="sh"><h2>Our <span>Promise</span></h2><p>Four promises we keep on every project, so you always know what to expect from us.</p></div>
+  <ul class="pgrid">
+    <li><svg viewBox="0 0 48 48"><path d="M24 5l16 6v12c0 10-7 17-16 20C15 40 8 33 8 23V11z"/><path d="M17 24l5 5 9-10"/></svg><h3>Built to last</h3><p>Premium materials and careful finishing, chosen to look good and hold up to everyday living for years.</p></li>
+    <li><svg viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="31" rx="1"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M17 31l5 5 9-10"/></svg><h3>On-time handover</h3><p>A clear schedule agreed before work starts, with regular updates so you always know where things stand.</p></li>
+    <li><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M30 18l-4 10-10 4 4-10z"/></svg><h3>Architects and designers</h3><p>Our in-house architects and interior designers plan your space together, from layout to the last detail.</p></li>
+    <li><svg viewBox="0 0 48 48"><path d="M8 28v-4a16 16 0 0132 0v4"/><rect x="6" y="28" width="7" height="11" rx="2"/><rect x="35" y="28" width="7" height="11" rx="2"/><path d="M38 39c0 4-5 5-12 5"/></svg><h3>After-handover support</h3><p>Our team stays on call after you move in, for fixes, adjustments and anything else your home needs.</p></li>
+  </ul>
+</section>
+
+<section class="tour" id="tour">
+  <div class="sh"><h2>See it <span>in 360°</span></h2><p>Explore every room in 360° and perfect the design before work begins.</p></div>
+  <div class="wgrid">
+    <div class="pv"><div id="pano" aria-label="360 degree view of the selected room"></div><span class="badge">360° · Drag to look around</span></div>
+    <div class="wlist"><p class="cnt">Rooms · 3 views</p>
+    <ul role="tablist" aria-label="Choose a room">
+      <li><button class="wi tab" role="tab" data-scene="living" aria-selected="true"><span class="th"><img src="https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/wooden_lounge.jpg" alt="" loading="lazy"></span><span><b>Living room</b><small>Residential interiors</small></span></button></li>
+      <li><button class="wi tab" role="tab" data-scene="bedroom" aria-selected="false"><span class="th"><img src="https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/hotel_room.jpg" alt="" loading="lazy"></span><span><b>Bedroom</b><small>Residential interiors</small></span></button></li>
+      <li><button class="wi tab" role="tab" data-scene="entrance" aria-selected="false"><span class="th"><img src="https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/entrance_hall.jpg" alt="" loading="lazy"></span><span><b>Entrance hall</b><small>Residential interiors</small></span></button></li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="walk" id="walkthroughs">
+  <div class="sh"><h2>Project <span>Walkthroughs</span></h2><p>Watch a few of our finished spaces, from concept to handover.</p></div>
+  <div class="wgrid">
+    <div class="wplayer"><iframe id="wplayer" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/a7qLykFZHxY?rel=0" title="Project video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div class="wlist"><p class="cnt">Playlist · 4 videos</p>
+    <ul>
+      <li><button class="wi" data-video="a7qLykFZHxY" aria-current="true" title="2BHK Design in Mumbai"><span class="th"><img src="https://i.ytimg.com/vi/a7qLykFZHxY/mqdefault.jpg" alt="" loading="lazy"></span><span><b>2BHK Design in Mumbai</b><small>Residential interiors</small></span></button></li>
+      <li><button class="wi" data-video="ep3ugVrmbLw" aria-current="false" title="Transformation Spa Design"><span class="th"><img src="https://i.ytimg.com/vi/ep3ugVrmbLw/mqdefault.jpg" alt="" loading="lazy"></span><span><b>Transformation Spa Design</b><small>Spa design</small></span></button></li>
+      <li><button class="wi" data-video="xCpUsfKQMHE" aria-current="false" title="Office Design in Mumbai"><span class="th"><img src="https://i.ytimg.com/vi/xCpUsfKQMHE/mqdefault.jpg" alt="" loading="lazy"></span><span><b>Office Design in Mumbai</b><small>Workspace design</small></span></button></li>
+      <li><button class="wi" data-video="Pp8iXveqPrQ" aria-current="false" title="1BHK Design in Mumbai"><span class="th"><img src="https://i.ytimg.com/vi/Pp8iXveqPrQ/mqdefault.jpg" alt="" loading="lazy"></span><span><b>1BHK Design in Mumbai</b><small>Residential interiors</small></span></button></li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <img src="assets/cta-bg.webp" alt="" aria-hidden="true">
+  <h2>Ready To Elevate<br>Your Space?</h2>
+  <p>Let’s create something memorable together.</p>
+  <a class="cta-btn" href="https://wa.me/917304045252" target="_blank" rel="noopener">Start a project <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
+</section>
+
+<footer class="ft" id="footer">
+  <div class="ft-in">
+    <div class="ft-top">
+      <p class="ft-tag">Interiors crafted<br>for calmer, more beautiful spaces</p>
+      <p class="ft-mark">Naqsha Studio</p>
+    </div>
+    <ul class="ft-legal"><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms &amp; Conditions</a></li></ul>
+    <div class="ft-line"></div>
+    <div class="ft-cols">
+      <div><p class="ft-h"><span></span>pages</p>
+        <ul class="ft-links"><li><a href="#top">Home</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#work">Projects</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><p class="ft-h"><span></span>Visit us</p>
+        <address>Shop no 05, Aga Khan Bldg,<br>Hasnabad CHSL, Mazgaon,<br>Mumbai 400010</address></div>
+      <div><p class="ft-h"><span></span>Call or WhatsApp</p>
+        <p class="ft-s"><a href="tel:+917304045252">+91 73040 45252</a></p></div>
+      <div><p class="ft-h"><span></span>Email</p>
+        <p class="ft-s"><a href="mailto:naqshastudio@gmail.com">naqshastudio@gmail.com</a></p></div>
+    </div>
+    <div class="ft-bottom">
+      <p>© 2026 Naqsha Studio · Designed &amp; developed by <a href="https://renoble.agency" target="_blank" rel="noopener">renoble.agency</a></p>
+      <div class="ft-icons">
+        <a href="tel:+917304045252" aria-label="Call"><i class="ri-phone-line"></i></a>
+        <a href="https://wa.me/917304045252" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+        <a href="mailto:naqshastudio@gmail.com" aria-label="Email"><i class="ri-mail-line"></i></a>
+        <a href="https://instagram.com/naqsha_studio" target="_blank" rel="noopener" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+        <a href="https://www.youtube.com/@NaqshaStudio" target="_blank" rel="noopener" aria-label="YouTube"><i class="ri-youtube-line"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.gal').forEach(function(r){
+  var t=r.querySelector('.gt'),w=r.querySelector('.gd'),n=t.children.length;
+  function idx(){return Math.round(t.scrollLeft/t.clientWidth)}
+  function go(i){t.scrollTo({left:((i+n)%n)*t.clientWidth,behavior:'smooth'})}
+  var d=[];for(var i=0;i<n;i++)(function(i){var b=document.createElement('button');b.setAttribute('aria-label','Show photo '+(i+1));b.innerHTML='<span></span>';b.onclick=function(){go(i)};w.appendChild(b);d.push(b)})(i);
+  function up(){var c=idx();d.forEach(function(b,i){b.classList.toggle('on',i===c)})}
+  r.querySelector('.gp').onclick=function(){go(idx()-1)};
+  r.querySelector('.gn').onclick=function(){go(idx()+1)};
+  t.addEventListener('scroll',up,{passive:true});window.addEventListener('resize',up);up();
+});
+</script>
+<script>
+(function(){
+  var U='https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/',P={living:U+'wooden_lounge.jpg',bedroom:U+'hotel_room.jpg',entrance:U+'entrance_hall.jpg'},scenes={};
+  for(var k in P)scenes[k]={type:'equirectangular',hfov:100,panorama:P[k]};
+  var v=pannellum.viewer('pano',{default:{firstScene:'living',autoLoad:true,autoRotate:-2,autoRotateInactivityDelay:4000,sceneFadeDuration:800,showFullscreenCtrl:true,mouseZoom:false},scenes:scenes});
+  var th=document.querySelectorAll('.tab');
+  function mark(id){th.forEach(function(t){t.setAttribute('aria-selected',t.dataset.scene===id)})}
+  th.forEach(function(t){t.addEventListener('click',function(){v.loadScene(t.dataset.scene);mark(t.dataset.scene)})});
+  mark('living');
+})();
+</script>
+<script>
+(function(){
+  var items=document.querySelectorAll('.wi[data-video]'),pl=document.getElementById('wplayer');
+  items.forEach(function(b){b.addEventListener('click',function(){
+    items.forEach(function(o){o.setAttribute('aria-current',String(o===b))});
+    pl.src='https://www.youtube.com/embed/'+b.dataset.video+'?autoplay=1&rel=0';
+  })});
+})();
+</script>
+</body>
+</html>

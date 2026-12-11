@@ -1,0 +1,1533 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interior Design &amp; Architecture Studio, Mumbai – Home v2</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300;1,400&amp;display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        /* Brand */
+        --color-sand: #a8906c;
+        --color-sand-dark: #957c59;
+        --color-cream: #f7f1e5;
+        --color-ink: #1f1f1f;
+        --color-body: #4a4a4a;
+        --color-surface: #f7f7f7;
+        --color-tile: #f1f1f1;
+        --color-espresso: #2b231d;
+        --color-paper: #fdfdfb;
+        --color-mist: #f8f8f3;
+
+        /* Type */
+        --font-sans: "Poppins", system-ui, sans-serif;
+        --font-heading: "Poppins", system-ui, sans-serif;
+      }
+
+      @layer base {
+        body {
+          background: var(--color-cream);
+          font-family: var(--font-sans);
+          color: var(--color-body);
+        }
+        /* Headings and body text all use Poppins */
+        h1, h2, h3, h4 {
+          font-family: var(--font-heading);
+          font-weight: 400;
+          letter-spacing: -0.01em;
+          text-transform: capitalize;
+        }
+        /* Every text link uses the same Title Case */
+        a {
+          text-transform: capitalize;
+        }
+      }
+
+      /* Uppercase text link with a trailing arrow */
+      @utility arrow-link {
+        @apply inline-flex items-center gap-2 text-sm font-light transition-opacity hover:opacity-70;
+      }
+      /* Large light grotesk section title */
+      @utility title-xl {
+        @apply text-3xl leading-[1.1] font-light text-espresso md:text-5xl;
+      }
+      /* Heading row: title on the left, short description on the right */
+      @utility section-head {
+        @apply mx-auto flex max-w-2xl flex-col items-center gap-5 text-center;
+      }
+      @utility section-desc {
+        @apply max-w-md text-base leading-7 font-light text-body/80;
+      }
+      /* Fluted (ribbed) glass panel used on the hero's left side */
+      .fluted-glass {
+        -webkit-backdrop-filter: blur(10px) saturate(1.1);
+        backdrop-filter: blur(10px) saturate(1.1);
+        background:
+          repeating-linear-gradient(
+            90deg,
+            rgb(255 255 255 / 0.16) 0,
+            rgb(255 255 255 / 0.04) 14px,
+            rgb(0 0 0 / 0.1) 30px,
+            rgb(0 0 0 / 0.22) 36px,
+            rgb(255 255 255 / 0.16) 36px
+          ),
+          rgb(60 45 35 / 0.25);
+      }
+      /* Consistent vertical padding for every section */
+      /* Section header: (01) LABEL, big title with one italic serif word, description on the right */
+      @utility sec-eyebrow {
+        @apply text-base font-light opacity-70;
+      }
+      @utility sec-title {
+        @apply text-3xl leading-[1.15] font-medium tracking-tight md:text-[2.75rem];
+      }
+      @utility sec-desc {
+        @apply max-w-xl text-base leading-7 opacity-80 md:text-lg;
+      }
+      @utility section-y {
+        @apply py-[120px];
+      }
+      /* 360° panorama scene thumbnail */
+      @utility pano-thumb {
+        @apply flex shrink-0 cursor-pointer flex-col items-center gap-2 text-sm font-light text-body/70
+               transition-colors hover:text-espresso aria-selected:text-espresso
+               [&>img]:h-16 [&>img]:w-28 [&>img]:object-cover [&>img]:opacity-60 [&>img]:outline-2 [&>img]:outline-offset-2 [&>img]:outline-transparent [&>img]:transition md:[&>img]:h-20 md:[&>img]:w-36
+               aria-selected:[&>img]:opacity-100 aria-selected:[&>img]:outline-sand hover:[&>img]:opacity-100;
+      }
+      /* Reusable button used across sections */
+      @utility btn-sand {
+        @apply inline-flex items-center justify-center bg-sand text-white
+               transition-colors duration-200 hover:bg-sand-dark
+               focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <!-- ============ Section: Hero v2 (light, staggered headline + wide photo + stats) ============ -->
+      <section class="bg-cream" aria-label="Introduction">
+        <!-- Staggered headline -->
+        <div class="mx-auto max-w-[1360px] px-5 pt-16 pb-14 md:px-8 md:pt-20 md:pb-16">
+          <h1 class="text-4xl leading-[1.1] font-light text-ink md:text-6xl">
+            <span class="block lg:pl-[10%]">Designing spaces,</span>
+            <span class="block lg:pl-[30%]">shaping modern living</span>
+          </h1>
+          <p class="mt-6 max-w-xl text-base leading-7 font-light text-body/80 lg:ml-[30%]">
+            We believe good design goes beyond looks. It shapes the way you live
+            and work. Every interior we create is planned around space, light and
+            comfort, and made to reflect who you are.
+          </p>
+        </div>
+
+        <!-- Wide photo -->
+        <img
+          src="https://urban-dubai.ae/wp-content/uploads/2026/08/img_3924-hdr.jpg"
+          alt="Living and dining room interior"
+          fetchpriority="high"
+          class="h-[45vh] min-h-72 w-full object-cover md:h-[55vh]"
+        />
+
+        <!-- Stats row -->
+        <div class="mx-auto max-w-[1360px] px-5 md:px-8">
+          <dl class="grid grid-cols-3 items-center py-8 md:grid-cols-[1fr_1fr_1fr_auto] md:py-10">
+            <div class="flex flex-col-reverse items-center gap-1 text-center">
+              <dt class="text-xs font-light text-body/80 md:text-sm">Years of experience</dt>
+              <dd class="text-3xl font-light text-ink md:text-5xl">10<sup class="text-lg md:text-2xl">+</sup></dd>
+            </div>
+            <div class="flex flex-col-reverse items-center gap-1 border-l border-ink/15 text-center">
+              <dt class="text-xs font-light text-body/80 md:text-sm">Completed projects</dt>
+              <dd class="text-3xl font-light text-ink md:text-5xl">100<sup class="text-lg md:text-2xl">+</sup></dd>
+            </div>
+            <div class="flex flex-col-reverse items-center gap-1 border-l border-ink/15 text-center">
+              <dt class="text-xs font-light text-body/80 md:text-sm">Happy clients</dt>
+              <dd class="text-3xl font-light text-ink md:text-5xl">95<sup class="text-lg md:text-2xl">%</sup></dd>
+            </div>
+            <a
+              href="#"
+              class="col-span-3 mt-8 inline-flex items-center justify-center gap-2 text-sm font-medium tracking-wide text-ink transition-colors hover:text-sand md:col-span-1 md:mt-0 md:border-l md:border-ink/15 md:pl-12"
+              >Start your project <span aria-hidden="true">›</span></a
+            >
+          </dl>
+        </div>
+      </section>
+
+      <!-- ============ Section: Highlights (circle badges) ============ -->
+      <section class="bg-white px-5 section-y" aria-labelledby="highlights-heading">
+        <div class="mx-auto max-w-[1360px] text-center text-ink">
+          <h2 id="highlights-heading" class="sec-title">Interior design studio<br /> in Mumbai</h2>
+          <ul class="mt-14 flex flex-wrap justify-center gap-5 md:gap-8">
+            <li class="group grid size-36 place-content-center rounded-full border border-ink/10 bg-white text-center transition-colors duration-300 hover:border-sand hover:bg-sand md:size-40">
+              <p class="text-lg font-medium text-sand uppercase transition-colors group-hover:text-white md:text-xl">10+ Years</p>
+              <p class="mt-1 text-sm text-ink transition-colors group-hover:text-white/85 md:text-base">Of Experience</p>
+            </li>
+            <li class="group grid size-36 place-content-center rounded-full border border-ink/10 bg-white text-center transition-colors duration-300 hover:border-sand hover:bg-sand md:size-40">
+              <p class="text-lg font-medium text-sand uppercase transition-colors group-hover:text-white md:text-xl">Premium</p>
+              <p class="mt-1 text-sm text-ink transition-colors group-hover:text-white/85 md:text-base">Materials</p>
+            </li>
+            <li class="group grid size-36 place-content-center rounded-full border border-ink/10 bg-white text-center transition-colors duration-300 hover:border-sand hover:bg-sand md:size-40">
+              <p class="text-lg font-medium text-sand uppercase transition-colors group-hover:text-white md:text-xl">100+</p>
+              <p class="mt-1 text-sm text-ink transition-colors group-hover:text-white/85 md:text-base">Projects Delivered</p>
+            </li>
+            <li class="group grid size-36 place-content-center rounded-full border border-ink/10 bg-white text-center transition-colors duration-300 hover:border-sand hover:bg-sand md:size-40">
+              <p class="text-lg font-medium text-sand uppercase transition-colors group-hover:text-white md:text-xl">In-House</p>
+              <p class="mt-1 text-sm text-ink transition-colors group-hover:text-white/85 md:text-base">Design Team</p>
+            </li>
+            <li class="group grid size-36 place-content-center rounded-full border border-ink/10 bg-white text-center transition-colors duration-300 hover:border-sand hover:bg-sand md:size-40">
+              <p class="text-lg font-medium text-sand uppercase transition-colors group-hover:text-white md:text-xl">360°</p>
+              <p class="mt-1 text-sm text-ink transition-colors group-hover:text-white/85 md:text-base">Virtual Tours</p>
+            </li>
+            <li class="group grid size-36 place-content-center rounded-full border border-ink/10 bg-white text-center transition-colors duration-300 hover:border-sand hover:bg-sand md:size-40">
+              <p class="text-lg font-medium text-sand uppercase transition-colors group-hover:text-white md:text-xl">95%</p>
+              <p class="mt-1 text-sm text-ink transition-colors group-hover:text-white/85 md:text-base">Happy Clients</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ Section: Services ============ -->
+      <section
+        class="bg-mist px-5 section-y"
+        id="services"
+        aria-labelledby="services-heading"
+      >
+        <div class="mx-auto max-w-[1360px]">
+          <div class="text-center text-ink">
+            <div class="mx-auto flex max-w-3xl flex-col items-center gap-6">
+              <h2 id="services-heading" class="sec-title">What we do</h2>
+              <p class="sec-desc">From the first sketch to the final handover, every stage is handled by our own in-house team.</p>
+            </div>
+          </div>
+
+          <ul class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <li
+              class="relative aspect-[2/3] overflow-hidden bg-espresso text-white"
+            >
+            <img src="https://higharchitects.com/wp-content/uploads/2026/10/ha_244_master-bedroom_02-gigapixel.webp" alt="Master bedroom interior" loading="lazy" class="absolute inset-0 size-full object-cover" />
+              <div class="absolute inset-0 bg-slate-900/45"></div>
+              <h3
+                class="absolute top-6 right-6 left-6 text-xl leading-tight font-light"
+              >
+                Interior design<span
+                  class="mt-1.5 block h-px w-1/2 bg-white/60"
+                ></span>
+              </h3>
+              <a href="#" class="arrow-link absolute right-6 bottom-6"
+                >More Detailed <span aria-hidden="true">↗</span></a
+              >
+            </li>
+            <li
+              class="relative aspect-[2/3] overflow-hidden bg-espresso text-white"
+            >
+              <img src="https://higharchitects.com/wp-content/uploads/2025/05/img_0383.jpg" alt="Architecture project" loading="lazy" class="absolute inset-0 size-full object-cover" />
+              <div class="absolute inset-0 bg-slate-900/45"></div>
+              <h3
+                class="absolute top-6 right-6 left-6 text-xl leading-tight font-light"
+              >
+                Architecture<span
+                  class="mt-1.5 block h-px w-1/2 bg-white/60"
+                ></span>
+              </h3>
+              <a href="#" class="arrow-link absolute right-6 bottom-6"
+                >More Detailed <span aria-hidden="true">↗</span></a
+              >
+            </li>
+            <li
+              class="relative aspect-[2/3] overflow-hidden bg-espresso text-white"
+            >
+              <img
+                src="design/design-three/2.webp"
+                alt="Open-plan living room layout"
+                loading="lazy"
+                class="absolute inset-0 size-full object-cover"
+              />
+              <div class="absolute inset-0 bg-slate-900/45"></div>
+              <h3
+                class="absolute top-6 right-6 left-6 text-xl leading-tight font-light"
+              >
+                Space planning<span
+                  class="mt-1.5 block h-px w-1/2 bg-white/60"
+                ></span>
+              </h3>
+              <a href="#" class="arrow-link absolute right-6 bottom-6"
+                >More Detailed <span aria-hidden="true">↗</span></a
+              >
+            </li>
+            <li
+              class="relative aspect-[2/3] overflow-hidden bg-espresso text-white"
+            >
+             <img src="https://i.pinimg.com/1200x/e6/4e/99/e64e995c4de1599c63185c500cd67164.jpg" alt="Project management" loading="lazy" class="absolute inset-0 size-full object-cover" />
+              <div class="absolute inset-0 bg-slate-900/45"></div>
+              <h3
+                class="absolute top-6 right-6 left-6 text-xl leading-tight font-light"
+              >
+                Project management<span
+                  class="mt-1.5 block h-px w-1/2 bg-white/60"
+                ></span>
+              </h3>
+              <a href="#" class="arrow-link absolute right-6 bottom-6"
+                >More Detailed <span aria-hidden="true">↗</span></a
+              >
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ Section: Our projects ============ -->
+      <section
+        id="projects"
+        class="bg-paper px-5 section-y"
+        aria-labelledby="projects-heading"
+      >
+        <div class="mx-auto max-w-[1360px]">
+          <div class="text-center text-ink">
+            <div class="mx-auto flex max-w-3xl flex-col items-center gap-6">
+              <h2 id="projects-heading" class="sec-title">Finished work</h2>
+              <p class="sec-desc">Photos of our finished projects, showing the quality of our work and how closely it matches the design.</p>
+            </div>
+          </div>
+
+          <ul class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <!-- Project 1: Kesar Residence (2 photos) -->
+            <li
+              data-slider
+              class="relative aspect-[7/8] overflow-hidden bg-espresso"
+            >
+              <div
+                data-track
+                class="absolute inset-0 flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
+                <img
+                  src="https://urban-dubai.ae/wp-content/uploads/2026/08/10-1-scaled.jpg"
+                  alt="Kesar Residence – photo 1"
+                  loading="lazy"
+                  class="size-full min-w-full snap-center object-cover"
+                />
+                <img
+                  src="https://urban-dubai.ae/wp-content/uploads/2026/08/11-1-scaled.jpg"
+                  alt="Kesar Residence – photo 2"
+                  loading="lazy"
+                  class="size-full min-w-full snap-center object-cover"
+                />
+              </div>
+              <div
+                class="pointer-events-none absolute inset-0 bg-black/40"
+              ></div>
+              <h3
+                class="pointer-events-none absolute top-5 right-5 left-5 text-2xl leading-tight font-light text-white"
+              >
+                Kesar Residence
+              </h3>
+              <div
+                class="pointer-events-none absolute inset-x-5 bottom-5 flex items-center gap-4"
+              >
+                <span class="h-px flex-1 bg-white/30"
+                  ><span
+                    data-bar
+                    class="block h-full origin-left bg-white transition-transform duration-300"
+                  ></span
+                ></span>
+                <button
+                  type="button"
+                  data-prev
+                  aria-label="Previous photo of Kesar Residence"
+                  class="pointer-events-auto size-12 border border-white/70 text-xl text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  data-next
+                  aria-label="Next photo of Kesar Residence"
+                  class="-ml-3 pointer-events-auto size-12 border border-white/70 text-xl text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+                >
+                  ›
+                </button>
+              </div>
+            </li>
+            <li
+              data-slider
+              class="relative aspect-[7/8] overflow-hidden bg-espresso"
+            >
+              <div
+                data-track
+                class="absolute inset-0 flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
+                <img
+                  src="https://urban-dubai.ae/wp-content/uploads/2026/08/11.jpeg"
+                  alt="Nilam Collection – photo 1"
+                  loading="lazy"
+                  class="size-full min-w-full snap-center object-cover"
+                />
+                <img
+                  src="https://urban-dubai.ae/wp-content/uploads/2026/08/13.jpeg"
+                  alt="Nilam Collection – photo 2"
+                  loading="lazy"
+                  class="size-full min-w-full snap-center object-cover"
+                />
+              </div>
+              <div
+                class="pointer-events-none absolute inset-0 bg-black/40"
+              ></div>
+              <h3
+                class="pointer-events-none absolute top-5 right-5 left-5 text-2xl leading-tight font-light text-white"
+              >
+                Nilam Collection
+              </h3>
+              <div
+                class="pointer-events-none absolute inset-x-5 bottom-5 flex items-center gap-4"
+              >
+                <span class="h-px flex-1 bg-white/30"
+                  ><span
+                    data-bar
+                    class="block h-full origin-left bg-white transition-transform duration-300"
+                  ></span
+                ></span>
+                <button
+                  type="button"
+                  data-prev
+                  aria-label="Previous photo of Nilam Collection"
+                  class="pointer-events-auto size-12 border border-white/70 text-xl text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  data-next
+                  aria-label="Next photo of Nilam Collection"
+                  class="-ml-3 pointer-events-auto size-12 border border-white/70 text-xl text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+                >
+                  ›
+                </button>
+              </div>
+            </li>
+            <li
+              data-slider
+              class="relative aspect-[7/8] overflow-hidden bg-espresso"
+            >
+              <div
+                data-track
+                class="absolute inset-0 flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
+                <img
+                  src="https://urban-dubai.ae/wp-content/uploads/2026/08/10.jpg"
+                  alt="Shanti Niwas – photo 1"
+                  loading="lazy"
+                  class="size-full min-w-full snap-center object-cover"
+                />
+                <img
+                  src="https://urban-dubai.ae/wp-content/uploads/2026/08/11.jpg"
+                  alt="Shanti Niwas – photo 2"
+                  loading="lazy"
+                  class="size-full min-w-full snap-center object-cover"
+                />
+                <img
+                  src="https://urban-dubai.ae/wp-content/uploads/2026/08/12.jpg"
+                  alt="Shanti Niwas – photo 3"
+                  loading="lazy"
+                  class="size-full min-w-full snap-center object-cover"
+                />
+              </div>
+              <div
+                class="pointer-events-none absolute inset-0 bg-black/40"
+              ></div>
+              <h3
+                class="pointer-events-none absolute top-5 right-5 left-5 text-2xl leading-tight font-light text-white"
+              >
+                Shanti Niwas
+              </h3>
+              <div
+                class="pointer-events-none absolute inset-x-5 bottom-5 flex items-center gap-4"
+              >
+                <span class="h-px flex-1 bg-white/30"
+                  ><span
+                    data-bar
+                    class="block h-full origin-left bg-white transition-transform duration-300"
+                  ></span
+                ></span>
+                <button
+                  type="button"
+                  data-prev
+                  aria-label="Previous photo of Shanti Niwas"
+                  class="pointer-events-auto size-12 border border-white/70 text-xl text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  data-next
+                  aria-label="Next photo of Shanti Niwas"
+                  class="-ml-3 pointer-events-auto size-12 border border-white/70 text-xl text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+                >
+                  ›
+                </button>
+              </div>
+            </li>
+            <li
+              data-slider
+              class="relative aspect-[7/8] overflow-hidden bg-espresso"
+            >
+              <div
+                data-track
+                class="absolute inset-0 flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
+                <img
+                  src="https://urban-dubai.ae/wp-content/uploads/2026/08/img_3924-hdr.jpg"
+                  alt="Rajmahal Heights – photo 1"
+                  loading="lazy"
+                  class="size-full min-w-full snap-center object-cover"
+                />
+                <img
+                  src="https://urban-dubai.ae/wp-content/uploads/2026/08/img_3939-hdr.jpg"
+                  alt="Rajmahal Heights – photo 2"
+                  loading="lazy"
+                  class="size-full min-w-full snap-center object-cover"
+                />
+              </div>
+              <div
+                class="pointer-events-none absolute inset-0 bg-black/40"
+              ></div>
+              <h3
+                class="pointer-events-none absolute top-5 right-5 left-5 text-2xl leading-tight font-light text-white"
+              >
+                Rajmahal Heights
+              </h3>
+              <div
+                class="pointer-events-none absolute inset-x-5 bottom-5 flex items-center gap-4"
+              >
+                <span class="h-px flex-1 bg-white/30"
+                  ><span
+                    data-bar
+                    class="block h-full origin-left bg-white transition-transform duration-300"
+                  ></span
+                ></span>
+                <button
+                  type="button"
+                  data-prev
+                  aria-label="Previous photo of Rajmahal Heights"
+                  class="pointer-events-auto size-12 border border-white/70 text-xl text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  data-next
+                  aria-label="Next photo of Rajmahal Heights"
+                  class="-ml-3 pointer-events-auto size-12 border border-white/70 text-xl text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+                >
+                  ›
+                </button>
+              </div>
+            </li>
+            <li
+              data-slider
+              class="relative aspect-[7/8] overflow-hidden bg-espresso"
+            >
+              <div
+                data-track
+                class="absolute inset-0 flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
+                <img
+                  src="https://urban-dubai.ae/wp-content/uploads/2026/08/img_9855-hdr.jpg"
+                  alt="Roshni Haveli – photo 1"
+                  loading="lazy"
+                  class="size-full min-w-full snap-center object-cover"
+                />
+                <img
+                  src="https://urban-dubai.ae/wp-content/uploads/2026/08/img_9667-hdr.jpg"
+                  alt="Roshni Haveli – photo 2"
+                  loading="lazy"
+                  class="size-full min-w-full snap-center object-cover"
+                />
+                <img
+                  src="https://urban-dubai.ae/wp-content/uploads/2026/08/img_9697-hdr.jpg"
+                  alt="Roshni Haveli – photo 3"
+                  loading="lazy"
+                  class="size-full min-w-full snap-center object-cover"
+                />
+              </div>
+              <div
+                class="pointer-events-none absolute inset-0 bg-black/40"
+              ></div>
+              <h3
+                class="pointer-events-none absolute top-5 right-5 left-5 text-2xl leading-tight font-light text-white"
+              >
+                Roshni Haveli
+              </h3>
+              <div
+                class="pointer-events-none absolute inset-x-5 bottom-5 flex items-center gap-4"
+              >
+                <span class="h-px flex-1 bg-white/30"
+                  ><span
+                    data-bar
+                    class="block h-full origin-left bg-white transition-transform duration-300"
+                  ></span
+                ></span>
+                <button
+                  type="button"
+                  data-prev
+                  aria-label="Previous photo of Roshni Haveli"
+                  class="pointer-events-auto size-12 border border-white/70 text-xl text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  data-next
+                  aria-label="Next photo of Roshni Haveli"
+                  class="-ml-3 pointer-events-auto size-12 border border-white/70 text-xl text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+                >
+                  ›
+                </button>
+              </div>
+            </li>
+            <li
+              data-slider
+              class="relative aspect-[7/8] overflow-hidden bg-espresso"
+            >
+              <div
+                data-track
+                class="absolute inset-0 flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
+                <img
+                  src="https://urban-dubai.ae/wp-content/uploads/2026/05/img_9392-1.jpeg"
+                  alt="Marwar Villa – photo 1"
+                  loading="lazy"
+                  class="size-full min-w-full snap-center object-cover"
+                />
+                <img
+                  src="https://urban-dubai.ae/wp-content/uploads/2026/05/img_9391-1.jpeg"
+                  alt="Marwar Villa – photo 2"
+                  loading="lazy"
+                  class="size-full min-w-full snap-center object-cover"
+                />
+                <img
+                  src="https://urban-dubai.ae/wp-content/uploads/2026/05/img_9393-1.jpeg"
+                  alt="Marwar Villa – photo 3"
+                  loading="lazy"
+                  class="size-full min-w-full snap-center object-cover"
+                />
+              </div>
+              <div
+                class="pointer-events-none absolute inset-0 bg-black/40"
+              ></div>
+              <h3
+                class="pointer-events-none absolute top-5 right-5 left-5 text-2xl leading-tight font-light text-white"
+              >
+                Marwar Villa
+              </h3>
+              <div
+                class="pointer-events-none absolute inset-x-5 bottom-5 flex items-center gap-4"
+              >
+                <span class="h-px flex-1 bg-white/30"
+                  ><span
+                    data-bar
+                    class="block h-full origin-left bg-white transition-transform duration-300"
+                  ></span
+                ></span>
+                <button
+                  type="button"
+                  data-prev
+                  aria-label="Previous photo of Marwar Villa"
+                  class="pointer-events-auto size-12 border border-white/70 text-xl text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  data-next
+                  aria-label="Next photo of Marwar Villa"
+                  class="-ml-3 pointer-events-auto size-12 border border-white/70 text-xl text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+                >
+                  ›
+                </button>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ Section: Process (auto-switching steps) ============ -->
+      <section class="bg-white px-5 section-y" id="process" aria-labelledby="process-heading">
+        <div class="mx-auto max-w-[1360px]">
+          <div class="text-center text-ink">
+            <div class="mx-auto flex max-w-3xl flex-col items-center gap-6">
+              <h2 id="process-heading" class="sec-title">Architecture and interiors,<br /> one team</h2>
+              <p class="sec-desc">We design the building and everything inside it, so the architecture and interiors work as one, from the first sketch to the final handover.</p>
+            </div>
+          </div>
+
+          <div data-process class="relative mt-14 md:mt-16">
+            <!-- Connector across the tops of the circles (desktop) -->
+            <span class="absolute top-0 right-[10%] left-[10%] hidden h-px bg-ink/15 md:block" aria-hidden="true"></span>
+            <ul role="tablist" aria-label="Our process" class="flex flex-wrap justify-center gap-4 md:grid md:grid-cols-5 md:gap-0">
+            <li class="relative flex flex-col items-center md:px-3">
+              <span data-line class="hidden h-16 w-px bg-ink/15 transition-colors duration-300 md:block" aria-hidden="true"></span>
+              <button type="button" role="tab" data-step="0" aria-selected="false" aria-controls="process-panel"
+                class="grid size-28 place-items-center rounded-full border border-ink/10 bg-white px-3 text-center text-sm text-ink transition-colors duration-300 hover:border-sand aria-selected:border-sand aria-selected:bg-sand aria-selected:text-white sm:size-32 md:size-auto md:aspect-square md:w-full md:max-w-[13rem] md:text-lg lg:text-xl">
+                Consultation
+              </button>
+              <svg data-arrow viewBox="0 0 24 24" class="invisible mt-2 size-6 text-sand" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M12 2v19M5 14l7 7 7-7" /></svg>
+              <p data-desc hidden>We visit the site, understand how you want to live or work, and agree on scope, budget and timeline for both the building and the interiors.</p>
+            </li>
+            <li class="relative flex flex-col items-center md:px-3">
+              <span data-line class="hidden h-16 w-px bg-ink/15 transition-colors duration-300 md:block" aria-hidden="true"></span>
+              <button type="button" role="tab" data-step="1" aria-selected="false" aria-controls="process-panel"
+                class="grid size-28 place-items-center rounded-full border border-ink/10 bg-white px-3 text-center text-sm text-ink transition-colors duration-300 hover:border-sand aria-selected:border-sand aria-selected:bg-sand aria-selected:text-white sm:size-32 md:size-auto md:aspect-square md:w-full md:max-w-[13rem] md:text-lg lg:text-xl">
+                Architecture
+              </button>
+              <svg data-arrow viewBox="0 0 24 24" class="invisible mt-2 size-6 text-sand" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M12 2v19M5 14l7 7 7-7" /></svg>
+              <p data-desc hidden>We plan the structure, layout, facade and approvals, so the building is designed with its interiors in mind from day one.</p>
+            </li>
+            <li class="relative flex flex-col items-center md:px-3">
+              <span data-line class="hidden h-16 w-px bg-ink/15 transition-colors duration-300 md:block" aria-hidden="true"></span>
+              <button type="button" role="tab" data-step="2" aria-selected="false" aria-controls="process-panel"
+                class="grid size-28 place-items-center rounded-full border border-ink/10 bg-white px-3 text-center text-sm text-ink transition-colors duration-300 hover:border-sand aria-selected:border-sand aria-selected:bg-sand aria-selected:text-white sm:size-32 md:size-auto md:aspect-square md:w-full md:max-w-[13rem] md:text-lg lg:text-xl">
+                Interior Design
+              </button>
+              <svg data-arrow viewBox="0 0 24 24" class="invisible mt-2 size-6 text-sand" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M12 2v19M5 14l7 7 7-7" /></svg>
+              <p data-desc hidden>Rooms, materials, lighting and furniture are designed to match the architecture, with 3D views and a 360° walkthrough before work begins.</p>
+            </li>
+            <li class="relative flex flex-col items-center md:px-3">
+              <span data-line class="hidden h-16 w-px bg-ink/15 transition-colors duration-300 md:block" aria-hidden="true"></span>
+              <button type="button" role="tab" data-step="3" aria-selected="false" aria-controls="process-panel"
+                class="grid size-28 place-items-center rounded-full border border-ink/10 bg-white px-3 text-center text-sm text-ink transition-colors duration-300 hover:border-sand aria-selected:border-sand aria-selected:bg-sand aria-selected:text-white sm:size-32 md:size-auto md:aspect-square md:w-full md:max-w-[13rem] md:text-lg lg:text-xl">
+                Execution
+              </button>
+              <svg data-arrow viewBox="0 0 24 24" class="invisible mt-2 size-6 text-sand" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M12 2v19M5 14l7 7 7-7" /></svg>
+              <p data-desc hidden>Our site team builds and fits out the space as one project, keeping the architecture and interiors aligned at every stage.</p>
+            </li>
+            <li class="relative flex flex-col items-center md:px-3">
+              <span data-line class="hidden h-16 w-px bg-ink/15 transition-colors duration-300 md:block" aria-hidden="true"></span>
+              <button type="button" role="tab" data-step="4" aria-selected="false" aria-controls="process-panel"
+                class="grid size-28 place-items-center rounded-full border border-ink/10 bg-white px-3 text-center text-sm text-ink transition-colors duration-300 hover:border-sand aria-selected:border-sand aria-selected:bg-sand aria-selected:text-white sm:size-32 md:size-auto md:aspect-square md:w-full md:max-w-[13rem] md:text-lg lg:text-xl">
+                Handover & Support
+              </button>
+              <svg data-arrow viewBox="0 0 24 24" class="invisible mt-2 size-6 text-sand" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M12 2v19M5 14l7 7 7-7" /></svg>
+              <p data-desc hidden>We hand over a finished, ready-to-use space, walk you through everything, and stay on call after you move in.</p>
+            </li>
+            </ul>
+
+            <div
+              id="process-panel"
+              role="tabpanel"
+              aria-live="polite"
+              class="mx-auto mt-6 max-w-xl rounded-xl bg-white p-8 text-center text-base leading-7 font-light text-body shadow-[0_10px_40px_-12px_rgba(0,0,0,0.15)] transition-opacity duration-300 md:p-12"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <script>
+        // Process: highlight one step at a time, move to the next every 4s, click to jump
+        (() => {
+          const root = document.querySelector("[data-process]");
+          const items = [...root.querySelectorAll("li")];
+          const panel = document.getElementById("process-panel");
+          let current = 0, timer;
+          const show = (i) => {
+            current = (i + items.length) % items.length;
+            items.forEach((li, k) => {
+              const on = k === current;
+              li.querySelector("button").setAttribute("aria-selected", on);
+              li.querySelector("[data-arrow]").classList.toggle("invisible", !on);
+              li.querySelector("[data-line]").classList.toggle("bg-sand", on);
+              li.querySelector("[data-line]").classList.toggle("bg-ink/15", !on);
+            });
+            panel.style.opacity = 0;
+            setTimeout(() => {
+              panel.textContent = items[current].querySelector("[data-desc]").textContent;
+              panel.style.opacity = 1;
+            }, 150);
+          };
+          const start = () => { clearInterval(timer); timer = setInterval(() => show(current + 1), 4000); };
+          items.forEach((li, k) => li.querySelector("button").addEventListener("click", () => { show(k); start(); }));
+          root.addEventListener("mouseenter", () => clearInterval(timer));
+          root.addEventListener("mouseleave", start);
+          show(0);
+          start();
+        })();
+      </script>
+
+      <!-- ============ Section: Our guarantee ============ -->
+      <section
+        id="guarantee"
+        class="bg-paper px-5 section-y"
+        aria-labelledby="guarantee-heading"
+      >
+        <div class="mx-auto max-w-[1360px]">
+          <div class="text-center text-ink">
+            <div class="mx-auto flex max-w-3xl flex-col items-center gap-6">
+              <h2 id="guarantee-heading" class="sec-title">Our promise</h2>
+              <p class="sec-desc">Four promises we keep on every project, so you always know what to expect from us.</p>
+            </div>
+          </div>
+
+          <div class="mt-14 grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+            <!-- Promises: one open at a time -->
+            <div>
+              <div class="space-y-3">
+                <details name="promise" class="group rounded-2xl bg-white shadow-[0_4px_24px_-12px_rgba(0,0,0,0.12)]" open>
+                  <summary class="flex cursor-pointer list-none items-center gap-5 px-6 py-6 md:px-8 [&::-webkit-details-marker]:hidden">
+                    <svg viewBox="0 0 24 24" class="size-7 shrink-0 text-ink" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5Z" /></svg>
+                    <h3 class="flex-1 text-xl leading-7 font-normal text-ink normal-case!">One-of-a-kind design</h3>
+                    <span aria-hidden="true" class="text-2xl leading-none font-light text-ink transition-transform duration-300 group-open:rotate-45">+</span>
+                  </summary>
+                  <p class="px-6 pb-6 pl-[4.25rem] text-base leading-7 font-light text-body/80 md:px-8 md:pl-[4.75rem]">Every home and building is designed from scratch around you. No templates, no repeats.</p>
+                </details>
+                <details name="promise" class="group rounded-2xl bg-white shadow-[0_4px_24px_-12px_rgba(0,0,0,0.12)]">
+                  <summary class="flex cursor-pointer list-none items-center gap-5 px-6 py-6 md:px-8 [&::-webkit-details-marker]:hidden">
+                    <svg viewBox="0 0 24 24" class="size-7 shrink-0 text-ink" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6" /><path d="m8.5 14-1.5 7 5-2.5 5 2.5-1.5-7" /></svg>
+                    <h3 class="flex-1 text-xl leading-7 font-normal text-ink normal-case!">Quality you can count on</h3>
+                    <span aria-hidden="true" class="text-2xl leading-none font-light text-ink transition-transform duration-300 group-open:rotate-45">+</span>
+                  </summary>
+                  <p class="px-6 pb-6 pl-[4.25rem] text-base leading-7 font-light text-body/80 md:px-8 md:pl-[4.75rem]">If any work falls short of our standard, we redo it at our own cost.</p>
+                </details>
+                <details name="promise" class="group rounded-2xl bg-white shadow-[0_4px_24px_-12px_rgba(0,0,0,0.12)]">
+                  <summary class="flex cursor-pointer list-none items-center gap-5 px-6 py-6 md:px-8 [&::-webkit-details-marker]:hidden">
+                    <svg viewBox="0 0 24 24" class="size-7 shrink-0 text-ink" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M5.6 5.6l12.8 12.8" /></svg>
+                    <h3 class="flex-1 text-xl leading-7 font-normal text-ink normal-case!">No hidden costs</h3>
+                    <span aria-hidden="true" class="text-2xl leading-none font-light text-ink transition-transform duration-300 group-open:rotate-45">+</span>
+                  </summary>
+                  <p class="px-6 pb-6 pl-[4.25rem] text-base leading-7 font-light text-body/80 md:px-8 md:pl-[4.75rem]">You get a clear, itemised quote before work starts, and any change is agreed with you first.</p>
+                </details>
+                <details name="promise" class="group rounded-2xl bg-white shadow-[0_4px_24px_-12px_rgba(0,0,0,0.12)]">
+                  <summary class="flex cursor-pointer list-none items-center gap-5 px-6 py-6 md:px-8 [&::-webkit-details-marker]:hidden">
+                    <svg viewBox="0 0 24 24" class="size-7 shrink-0 text-ink" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5Z" /></svg>
+                    <h3 class="flex-1 text-xl leading-7 font-normal text-ink normal-case!">Clear communication</h3>
+                    <span aria-hidden="true" class="text-2xl leading-none font-light text-ink transition-transform duration-300 group-open:rotate-45">+</span>
+                  </summary>
+                  <p class="px-6 pb-6 pl-[4.25rem] text-base leading-7 font-light text-body/80 md:px-8 md:pl-[4.75rem]">One dedicated contact and regular updates, from the first design to the final handover.</p>
+                </details>
+              </div>
+
+              <a href="#" class="btn-sand mt-10 gap-3 rounded-full px-7 py-3.5 text-sm">
+                Get a free quote <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <!-- Circle photos: neat 2 x 2 grid -->
+            <div class="mx-auto grid w-full max-w-lg grid-cols-2 gap-5 md:gap-6">
+              <img src="design/design-one/1.webp" alt="Living room design" loading="lazy" class="aspect-square w-full rounded-full object-cover shadow-[0_10px_30px_-12px_rgba(0,0,0,0.25)]" />
+              <img src="design/design-three/2.webp" alt="Interior design render" loading="lazy" class="aspect-square w-full rounded-full object-cover shadow-[0_10px_30px_-12px_rgba(0,0,0,0.25)]" />
+              <img src="design/design-two/2.webp" alt="Bedroom design" loading="lazy" class="aspect-square w-full rounded-full object-cover shadow-[0_10px_30px_-12px_rgba(0,0,0,0.25)]" />
+              <img src="design/design-three/1.webp" alt="Curved wall design" loading="lazy" class="aspect-square w-full rounded-full object-cover shadow-[0_10px_30px_-12px_rgba(0,0,0,0.25)]" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Section: Designed spaces gallery ============ -->
+      <section
+        class="bg-white px-5 section-y"
+        id="spaces"
+        aria-labelledby="spaces-heading"
+      >
+        <div class="mx-auto max-w-[1360px]">
+          <div class="text-center text-ink">
+            <div class="mx-auto flex max-w-3xl flex-col items-center gap-6">
+              <h2 id="spaces-heading" class="sec-title">Designed spaces</h2>
+              <p class="sec-desc">Every room is planned around how it will be used every day, not just how it looks in photos.</p>
+            </div>
+          </div>
+
+          <ul
+            class="mx-auto mt-14 grid max-w-md grid-cols-1 gap-4 md:max-w-none md:grid-cols-3 md:gap-5"
+          >
+            <!-- Warm Scene -->
+            <li data-gallery>
+              <div class="relative aspect-[4/5] overflow-hidden bg-[#161616]">
+                <div
+                  data-track
+                  class="absolute inset-0 flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                >
+                  <img
+                    src="design/design-one/COVER-WARM20SCENE.webp"
+                    alt="Warm Scene – cover"
+                    loading="lazy"
+                    class="h-full w-full min-w-full snap-center object-cover"
+                  />
+                  <img
+                    src="design/design-one/1.webp"
+                    alt="Warm Scene – photo 1"
+                    loading="lazy"
+                    class="h-full w-full min-w-full snap-center object-cover"
+                  />
+                  <img
+                    src="design/design-one/2.webp"
+                    alt="Warm Scene – photo 2"
+                    loading="lazy"
+                    class="h-full w-full min-w-full snap-center object-cover"
+                  />
+                  <img
+                    src="design/design-one/3.webp"
+                    alt="Warm Scene – photo 3"
+                    loading="lazy"
+                    class="h-full w-full min-w-full snap-center object-cover"
+                  />
+                  <img
+                    src="design/design-one/4.webp"
+                    alt="Warm Scene – photo 4"
+                    loading="lazy"
+                    class="h-full w-full min-w-full snap-center object-cover"
+                  />
+                  <img
+                    src="design/design-one/5.webp"
+                    alt="Warm Scene – photo 5"
+                    loading="lazy"
+                    class="h-full w-full min-w-full snap-center object-cover"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  data-prev
+                  aria-label="Previous photo of Warm Scene"
+                  class="left-3 absolute top-1/2 -translate-y-1/2 grid size-11 place-items-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-colors hover:bg-white/35 focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="size-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M15 5l-7 7 7 7" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  data-next
+                  aria-label="Next photo of Warm Scene"
+                  class="right-3 absolute top-1/2 -translate-y-1/2 grid size-11 place-items-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-colors hover:bg-white/35 focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="size-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+              <div
+                data-dots
+                class="flex h-10 items-center justify-center"
+              ></div>
+            </li>
+            <!-- Japandi Warm -->
+            <li data-gallery>
+              <div class="relative aspect-[4/5] overflow-hidden bg-[#161616]">
+                <div
+                  data-track
+                  class="absolute inset-0 flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                >
+                  <img
+                    src="design/design-two/COVER-JAPANDI20WARM.webp"
+                    alt="Japandi Warm – cover"
+                    loading="lazy"
+                    class="h-full w-full min-w-full snap-center object-cover"
+                  />
+                  <img
+                    src="design/design-two/1.webp"
+                    alt="Japandi Warm – photo 1"
+                    loading="lazy"
+                    class="h-full w-full min-w-full snap-center object-cover"
+                  />
+                  <img
+                    src="design/design-two/2.webp"
+                    alt="Japandi Warm – photo 2"
+                    loading="lazy"
+                    class="h-full w-full min-w-full snap-center object-cover"
+                  />
+                  <img
+                    src="design/design-two/3.webp"
+                    alt="Japandi Warm – photo 3"
+                    loading="lazy"
+                    class="h-full w-full min-w-full snap-center object-cover"
+                  />
+                  <img
+                    src="design/design-two/4.webp"
+                    alt="Japandi Warm – photo 4"
+                    loading="lazy"
+                    class="h-full w-full min-w-full snap-center object-cover"
+                  />
+                  <img
+                    src="design/design-two/5.webp"
+                    alt="Japandi Warm – photo 5"
+                    loading="lazy"
+                    class="h-full w-full min-w-full snap-center object-cover"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  data-prev
+                  aria-label="Previous photo of Japandi Warm"
+                  class="left-3 absolute top-1/2 -translate-y-1/2 grid size-11 place-items-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-colors hover:bg-white/35 focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="size-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M15 5l-7 7 7 7" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  data-next
+                  aria-label="Next photo of Japandi Warm"
+                  class="right-3 absolute top-1/2 -translate-y-1/2 grid size-11 place-items-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-colors hover:bg-white/35 focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="size-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+              <div
+                data-dots
+                class="flex h-10 items-center justify-center"
+              ></div>
+            </li>
+            <!-- Curved Wall -->
+            <li data-gallery>
+              <div class="relative aspect-[4/5] overflow-hidden bg-[#161616]">
+                <div
+                  data-track
+                  class="absolute inset-0 flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                >
+                  <img
+                    src="design/design-three/COVER-CURVED20WALL20SCENEy.webp"
+                    alt="Curved Wall – cover"
+                    loading="lazy"
+                    class="h-full w-full min-w-full snap-center object-cover"
+                  />
+                  <img
+                    src="design/design-three/1.webp"
+                    alt="Curved Wall – photo 1"
+                    loading="lazy"
+                    class="h-full w-full min-w-full snap-center object-cover"
+                  />
+                  <img
+                    src="design/design-three/2.webp"
+                    alt="Curved Wall – photo 2"
+                    loading="lazy"
+                    class="h-full w-full min-w-full snap-center object-cover"
+                  />
+                  <img
+                    src="design/design-three/3.webp"
+                    alt="Curved Wall – photo 3"
+                    loading="lazy"
+                    class="h-full w-full min-w-full snap-center object-cover"
+                  />
+                  <img
+                    src="design/design-three/4.webp"
+                    alt="Curved Wall – photo 4"
+                    loading="lazy"
+                    class="h-full w-full min-w-full snap-center object-cover"
+                  />
+                  <img
+                    src="design/design-three/5.webp"
+                    alt="Curved Wall – photo 5"
+                    loading="lazy"
+                    class="h-full w-full min-w-full snap-center object-cover"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  data-prev
+                  aria-label="Previous photo of Curved Wall"
+                  class="left-3 absolute top-1/2 -translate-y-1/2 grid size-11 place-items-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-colors hover:bg-white/35 focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="size-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M15 5l-7 7 7 7" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  data-next
+                  aria-label="Next photo of Curved Wall"
+                  class="right-3 absolute top-1/2 -translate-y-1/2 grid size-11 place-items-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-colors hover:bg-white/35 focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="size-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+              <div
+                data-dots
+                class="flex h-10 items-center justify-center"
+              ></div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <script>
+        // Gallery sliders: swipe, arrows (looping) and clickable dots
+        document.querySelectorAll("[data-gallery]").forEach((root) => {
+          const track = root.querySelector("[data-track]");
+          const dotsWrap = root.querySelector("[data-dots]");
+          const total = track.children.length;
+          const index = () => Math.round(track.scrollLeft / track.clientWidth);
+          const go = (i) =>
+            track.scrollTo({
+              left: ((i + total) % total) * track.clientWidth,
+              behavior: "smooth",
+            });
+
+          const dots = Array.from({ length: total }, (_, i) => {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.setAttribute("aria-label", `Show photo ${i + 1}`);
+            dot.className = "grid h-6 place-items-center px-1";
+            dot.innerHTML =
+              '<span class="block h-2 rounded-full transition-all duration-300"></span>';
+            dot.addEventListener("click", () => go(i));
+            dotsWrap.append(dot);
+            return dot;
+          });
+
+          const update = () => {
+            const current = index();
+            dots.forEach((dot, i) => {
+              const on = i === current;
+              const pill = dot.firstElementChild;
+              pill.classList.toggle("w-6", on);
+              pill.classList.toggle("bg-ink", on);
+              pill.classList.toggle("w-2", !on);
+              pill.classList.toggle("bg-ink/25", !on);
+              dot.setAttribute("aria-current", on);
+            });
+          };
+
+          root
+            .querySelector("[data-prev]")
+            .addEventListener("click", () => go(index() - 1));
+          root
+            .querySelector("[data-next]")
+            .addEventListener("click", () => go(index() + 1));
+          track.addEventListener("scroll", update, { passive: true });
+          window.addEventListener("resize", update);
+          update();
+        });
+      </script>
+
+      <!-- ============ Section: 360° panorama view ============ -->
+      <section
+        class="bg-mist px-5 section-y"
+        id="tour"
+        aria-labelledby="pano-heading"
+      >
+        <div class="mx-auto max-w-[1360px]">
+          <div class="text-center text-ink">
+            <div class="mx-auto flex max-w-3xl flex-col items-center gap-6">
+              <h2 id="pano-heading" class="sec-title">See it in 360°</h2>
+              <p class="sec-desc">Explore every room in 360° and perfect the design before work begins.</p>
+            </div>
+          </div>
+
+          <div class="relative mt-12">
+            <!-- 360° viewer (Pannellum). Drag to look around. -->
+            <div
+              id="pano"
+              class="aspect-[4/3] w-full bg-espresso sm:aspect-[16/9] lg:aspect-[21/9]"
+              aria-label="360 degree view of the selected room"
+            ></div>
+            <span
+              class="pointer-events-none absolute top-4 right-4 z-[2] bg-black/45 px-3 py-1.5 text-sm font-light text-white"
+              >360° · Drag to look around</span
+            >
+          </div>
+
+          <!-- Scene thumbnails: data-scene must match a key in PANO_SCENES below -->
+          <div
+            class="mt-5 flex justify-center gap-3 overflow-x-auto p-1.5 md:gap-5"
+            role="tablist"
+            aria-label="Choose a room"
+          >
+            <button type="button" role="tab" data-scene="living" class="pano-thumb">
+              <img src="https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/wooden_lounge.jpg" alt="" loading="lazy" />
+              <span>Living room</span>
+            </button>
+            <button type="button" role="tab" data-scene="bedroom" class="pano-thumb">
+              <img src="https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/hotel_room.jpg" alt="" loading="lazy" />
+              <span>Bedroom</span>
+            </button>
+            <button type="button" role="tab" data-scene="entrance" class="pano-thumb">
+              <img src="https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/entrance_hall.jpg" alt="" loading="lazy" />
+              <span>Entrance hall</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <script>
+        // 360° panorama scenes. Replace "panorama" with your own
+        // equirectangular (2:1) renders, e.g. "design/panorama/living.jpg".
+        // Placeholder images: Poly Haven (CC0).
+        const PANO_SCENES = {
+          living: {
+            panorama: "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/wooden_lounge.jpg",
+          },
+          bedroom: {
+            panorama: "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/hotel_room.jpg",
+          },
+          entrance: {
+            panorama: "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/entrance_hall.jpg",
+          },
+        };
+
+        (() => {
+          const scenes = {};
+          for (const [id, s] of Object.entries(PANO_SCENES)) {
+            scenes[id] = { type: "equirectangular", hfov: 100, ...s };
+          }
+          const first = Object.keys(scenes)[0];
+          const viewer = pannellum.viewer("pano", {
+            default: {
+              firstScene: first,
+              autoLoad: true,
+              autoRotate: -2,
+              autoRotateInactivityDelay: 4000,
+              sceneFadeDuration: 800,
+              showFullscreenCtrl: true,
+              mouseZoom: false,
+            },
+            scenes,
+          });
+
+          const thumbs = document.querySelectorAll("[data-scene]");
+          const mark = (id) =>
+            thumbs.forEach((t) =>
+              t.setAttribute("aria-selected", t.dataset.scene === id),
+            );
+          thumbs.forEach((t) =>
+            t.addEventListener("click", () => {
+              viewer.loadScene(t.dataset.scene);
+              mark(t.dataset.scene);
+            }),
+          );
+          mark(first);
+        })();
+      </script>
+
+      <!-- ============ Section: Project locations ============ -->
+      <section
+        class="relative overflow-hidden bg-espresso px-5 section-y text-white"
+        id="locations"
+        aria-labelledby="locations-heading"
+      >
+        <img
+          src="https://urban-dubai.ae/wp-content/uploads/2026/03/loc-projects-bg-2x-scaled.jpg"
+          alt=""
+          loading="lazy"
+          class="absolute inset-0 size-full object-cover"
+        />
+        <div class="absolute inset-0 bg-[#2b1f17]/60"></div>
+
+        <div class="relative mx-auto max-w-[1360px]">
+          <div class="text-center text-white">
+            <div class="mx-auto flex max-w-3xl flex-col items-center gap-6">
+              <h2 id="locations-heading" class="sec-title">Where we work</h2>
+              <p class="sec-desc">Browse finished projects by neighbourhood, from Bandra and Juhu to Worli and Powai.</p>
+            </div>
+          </div>
+
+          <ul
+            class="mt-16 grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-4 md:mt-24 lg:mx-auto lg:w-[66%]"
+          >
+            <li>
+              <a href="#" class="arrow-link"
+                >Bandra <span aria-hidden="true">↗</span></a
+              >
+            </li>
+            <li>
+              <a href="#" class="arrow-link"
+                >Juhu <span aria-hidden="true">↗</span></a
+              >
+            </li>
+            <li>
+              <a href="#" class="arrow-link"
+                >Worli <span aria-hidden="true">↗</span></a
+              >
+            </li>
+            <li>
+              <a href="#" class="arrow-link"
+                >Lower Parel <span aria-hidden="true">↗</span></a
+              >
+            </li>
+            <li>
+              <a href="#" class="arrow-link"
+                >Powai <span aria-hidden="true">↗</span></a
+              >
+            </li>
+            <li>
+              <a href="#" class="arrow-link"
+                >Andheri <span aria-hidden="true">↗</span></a
+              >
+            </li>
+            <li>
+              <a href="#" class="arrow-link"
+                >Colaba <span aria-hidden="true">↗</span></a
+              >
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ Section: FAQ ============ -->
+      <section
+        class="bg-white px-5 section-y"
+        id="faq"
+        aria-labelledby="faq-heading"
+      >
+        <div class="mx-auto max-w-[1360px]">
+          <div class="text-center text-ink">
+            <div class="mx-auto flex max-w-3xl flex-col items-center gap-6">
+              <h2 id="faq-heading" class="sec-title">Common questions</h2>
+              <p class="sec-desc">Everything clients usually ask before starting a project. Still unsure? We are happy to talk it through.</p>
+            </div>
+          </div>
+
+          <div class="mx-auto mt-14 max-w-3xl space-y-5">
+            <details class="group border border-ink/80">
+              <summary
+                class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-lg text-ink [&::-webkit-details-marker]:hidden"
+              >
+                Can we schedule a site visit?
+                <span
+                  aria-hidden="true"
+                  class="text-3xl leading-none font-light transition-transform group-open:rotate-45"
+                  >+</span
+                >
+              </summary>
+              <p class="px-5 pb-5 leading-7 font-light">
+                Yes. Share your location and preferred time, and our team will
+                arrange a visit to assess the space.
+              </p>
+            </details>
+            <details class="group border border-ink/80">
+              <summary
+                class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-lg text-ink [&::-webkit-details-marker]:hidden"
+              >
+                Do you have experience in interior design project management?
+                <span
+                  aria-hidden="true"
+                  class="text-3xl leading-none font-light transition-transform group-open:rotate-45"
+                  >+</span
+                >
+              </summary>
+              <p class="px-5 pb-5 leading-7 font-light">
+                Yes. We manage projects from concept to handover, covering
+                timelines, suppliers and quality checks.
+              </p>
+            </details>
+            <details class="group border border-ink/80">
+              <summary
+                class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-lg text-ink [&::-webkit-details-marker]:hidden"
+              >
+                Do you have an in-house team?
+                <span
+                  aria-hidden="true"
+                  class="text-3xl leading-none font-light transition-transform group-open:rotate-45"
+                  >+</span
+                >
+              </summary>
+              <p class="px-5 pb-5 leading-7 font-light">
+                Yes. Our designers and project managers work in-house, so your
+                project has one point of contact.
+              </p>
+            </details>
+            <details class="group border border-ink/80">
+              <summary
+                class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-lg text-ink [&::-webkit-details-marker]:hidden"
+              >
+                Do you have partnerships with contractors?
+                <span
+                  aria-hidden="true"
+                  class="text-3xl leading-none font-light transition-transform group-open:rotate-45"
+                  >+</span
+                >
+              </summary>
+              <p class="px-5 pb-5 leading-7 font-light">
+                Yes. We work with trusted contractors and suppliers we have
+                worked with on previous projects.
+              </p>
+            </details>
+            <details class="group border border-ink/80">
+              <summary
+                class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-lg text-ink [&::-webkit-details-marker]:hidden"
+              >
+                Does Euphoria Interiors offer both Interior design and fit-out
+                services?
+                <span
+                  aria-hidden="true"
+                  class="text-3xl leading-none font-light transition-transform group-open:rotate-45"
+                  >+</span
+                >
+              </summary>
+              <p class="px-5 pb-5 leading-7 font-light">
+                Yes. We handle design and fit-out together, so the finished
+                space matches the design.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ Footer ============ -->
+    <footer class="bg-surface px-5 section-y">
+      <div
+        class="relative z-10 mx-auto max-w-[1360px] rounded-3xl bg-white p-8 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.12)] md:p-12"
+      >
+        <div class="grid gap-12 lg:grid-cols-[1fr_auto] lg:gap-24">
+          <!-- Brand -->
+          <div class="max-w-sm">
+            <img src="assets/logo-black.png" alt="Naqsha Studio" class="mb-6 h-14 w-auto" />
+            <p class="text-2xl font-medium tracking-tight text-ink">Let’s design your space.</p>
+            <p class="mt-4 text-base leading-7 font-light text-body/70">
+              Interior design and architecture studio in Mumbai, creating homes
+              and workspaces designed around the way you live.
+            </p>
+            <!-- TODO: add your real social profile links -->
+            <ul class="mt-6 flex items-center gap-4 text-ink" aria-label="Social media">
+              <li>
+                <a href="https://instagram.com/naqsha_studio" target="_blank" rel="noopener" aria-label="Instagram" class="transition-opacity hover:opacity-60">
+                  <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
+                </a>
+              </li>
+              <li>
+                <a href="#" aria-label="LinkedIn" class="transition-opacity hover:opacity-60">
+                  <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm2.5 7.5V18H9v-7.5H6.5Zm1.25-1.1a1.45 1.45 0 1 0 0-2.9 1.45 1.45 0 0 0 0 2.9ZM11 10.5V18h2.5v-4c0-1.1.6-1.7 1.5-1.7s1.3.6 1.3 1.7v4h2.5v-4.6c0-2.2-1.2-3.1-2.8-3.1-1.2 0-2 .6-2.5 1.2v-1H11Z" /></svg>
+                </a>
+              </li>
+              <li>
+                <a href="#" aria-label="Pinterest" class="transition-opacity hover:opacity-60">
+                  <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.5 1.8-2.5.9 0 1.3.7 1.3 1.5 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.5 1.9 1.8 0 3.2-1.9 3.2-4.6 0-2.4-1.7-4.1-4.2-4.1-2.9 0-4.6 2.2-4.6 4.4 0 .9.3 1.8.8 2.3.1.1.1.2.1.3l-.3 1.2c0 .2-.2.2-.4.1-1.3-.6-2.1-2.5-2.1-4 0-3.3 2.4-6.3 6.9-6.3 3.6 0 6.4 2.6 6.4 6 0 3.6-2.3 6.5-5.4 6.5-1.1 0-2.1-.6-2.4-1.2l-.7 2.5c-.2.9-.9 2.1-1.3 2.8A10 10 0 1 0 12 2Z" /></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://wa.me/917304045252" target="_blank" rel="noopener" aria-label="WhatsApp" class="transition-opacity hover:opacity-60">
+                  <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5Z" /></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Link columns -->
+          <div class="grid grid-cols-2 gap-10 sm:grid-cols-3 sm:gap-16">
+            <div>
+              <p class="text-base font-medium text-ink">Services</p>
+              <ul class="mt-5 space-y-3 text-base font-light text-body/70">
+                <li><a href="#services" class="transition-colors hover:text-ink">Interior design</a></li>
+                <li><a href="#services" class="transition-colors hover:text-ink">Architecture</a></li>
+                <li><a href="#services" class="transition-colors hover:text-ink">Space planning</a></li>
+                <li><a href="#services" class="transition-colors hover:text-ink">Project management</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="text-base font-medium text-ink">Studio</p>
+              <ul class="mt-5 space-y-3 text-base font-light text-body/70">
+                <li><a href="#guarantee" class="transition-colors hover:text-ink">Our guarantee</a></li>
+                <li><a href="#spaces" class="transition-colors hover:text-ink">Designed spaces</a></li>
+                <li><a href="#tour" class="transition-colors hover:text-ink">360° tour</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="text-base font-medium text-ink">Contact</p>
+              <ul class="mt-5 space-y-3 text-base font-light text-body/70">
+                <li><a href="mailto:naqshastudio@gmail.com" class="transition-colors hover:text-ink">naqshastudio@gmail.com</a></li>
+                <li><a href="tel:+917304045252" class="transition-colors hover:text-ink">+91 73040 45252</a></li>
+                <li>Shop no 05, Aga Khan Bldg, Hasnabad CHSL, Mazgaon, Mumbai 400010</li>
+                <li><a href="#locations" class="transition-colors hover:text-ink">Areas we serve</a></li>
+                <li><a href="#faq" class="transition-colors hover:text-ink">FAQ</a></li>
+                <li><a href="#" class="transition-colors hover:text-ink">Book a consultation</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="mt-12 flex flex-col gap-4 border-t border-ink/10 pt-6 text-sm font-light text-body/60 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <p>© 2026 Naqsha Studio. All rights reserved. · Designed &amp; developed by <a href="https://renoble.agency" target="_blank" rel="noopener" class="underline underline-offset-4">renoble.agency</a></p>
+          <ul class="flex flex-wrap gap-x-6 gap-y-2">
+            <li><a href="#" class="transition-colors hover:text-ink">Privacy Policy</a></li>
+            <li><a href="#" class="transition-colors hover:text-ink">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Photo sliders: native scroll-snap for swipe, buttons + progress bar for desktop
+      document.querySelectorAll("[data-slider]").forEach((root) => {
+        const track = root.querySelector("[data-track]");
+        const prev = root.querySelector("[data-prev]");
+        const next = root.querySelector("[data-next]");
+        const bar = root.querySelector("[data-bar]");
+        const total = track.children.length;
+
+        const update = () => {
+          const i = Math.round(track.scrollLeft / track.clientWidth);
+          bar.style.transform = `scaleX(${(i + 1) / total})`;
+          prev.disabled = i <= 0;
+          next.disabled = i >= total - 1;
+        };
+        const go = (dir) =>
+          track.scrollBy({ left: dir * track.clientWidth, behavior: "smooth" });
+
+        prev.addEventListener("click", () => go(-1));
+        next.addEventListener("click", () => go(1));
+        track.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", update);
+        update();
+      });
+    </script>
+  </body>
+</html>
